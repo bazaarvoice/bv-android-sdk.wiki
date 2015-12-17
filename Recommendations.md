@@ -42,11 +42,11 @@ public class BVApplication extends Application {
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.example.sergioazua.bv_android_sdk_2" >
    
-    '<uses-permission android:name="android.permission.INTERNET" />'
+    `<uses-permission android:name="android.permission.INTERNET" />`
 
     <application
 
-        'android:name=".BVApplication">'
+        `android:name=".BVApplication">`
 
     </application>
 </manifest>
