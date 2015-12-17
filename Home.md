@@ -1,5 +1,3 @@
-[[/img/logo-tagline.png]]
-***
 
 Welcome to the Bazaarvoice SDK (BVSDK)! The BVSDK provides a modular SDK architecture so you can easily and quickly integrate and enable Bazaarvoice products into your native Android application!
 
