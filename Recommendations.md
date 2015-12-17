@@ -35,15 +35,6 @@ Add the following to your Objective-C Bridging Header:
 #include <BVSDK/BVRecommendationsUI.h> // Optional only if you are using the BVRecommendationsUI SDK module
 ```
 
-Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` function.
-
-```swift
-BVSDKManager.sharedManager().staging = true // Set to false for production!
-BVSDKManager.sharedManager().cliendId = "YOUR_CLIENT_ID"
-BVSDKManager.sharedManager().apiKeyShopperMarketing = "YOUR_API_KEY"
-BVSDKManager.sharedManager().setLogLevel(BVLogLevel.Error) // Default level is Error
-```
-
 ##### Set User Information
 
 Once the BVAdvertising module is initialized, you can also set an authenticated user for profile matching. Please refer to [BVSDK User Authentication](BVSDK-UserAuthentication) for steps on how to accomplish this.
@@ -69,19 +60,4 @@ Here's an example of utilizing the recommendations API:
             // handle error
         }
     }];
-```
-
-**Swift**
-
-```swift
-	let shopperProfileAPI : BVGetShopperProfile = BVGetShopperProfile()
-        
-    shopperProfileAPI.fetchProductRecommendations(25, withInterest: nil) { (profile, error) -> Void in
-        // Competion
-        if profile != nil && error == nil {
-            print("shopper profile: \(profile)")
-        } else {
-            print("error: \(error?.localizedDescription)")
-        }
-    }
 ```
