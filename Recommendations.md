@@ -8,7 +8,7 @@ This page describes how you configure the BVRecommenationsManager in your iOS pr
 
 ## Configure the BVRecommendations Module:
 
-### Gradle
+### Gradle - Add dependencies
 Include Maven Central repository and add Common and Recommendations modules to dependencies
 ```gradle
 
@@ -18,6 +18,21 @@ dependencies {
 }
 repositories {
     mavenLocal()
+}
+```
+
+###Java - Extend Application
+Create a class that Extends android.app.Application and initialize the SDK
+```java
+public class BVApplication extends Application {
+
+    @Override
+    public void onCreate()
+    {
+        super.onCreate();
+        //initialize BVSDK
+        BVSDKImpl.getInstance().initialize(this, "", BazaarEnvironment.production);
+    }
 }
 ```
 ### Objective-C
