@@ -52,7 +52,7 @@ At this point you should be able to fetch a shopper profile with product recomme
 Here's an example of utilizing the recommendations API:
 ```java
 //init BVRecommendations with Shopper Marketing API Key
-Recommendations recs = new BVRecommendations("4qhps77enfpw3kghuu8wendy");
+Recommendations recs = new BVRecommendations("youApiKey");
 recs.getRecommendedProducts(20, new Recommendations.BVRecommendationsCallback() {
     @Override
     public void onSuccess(List<BVProduct> recommendedProducts) {
