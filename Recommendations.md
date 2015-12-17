@@ -17,7 +17,7 @@ dependencies {
     compile 'com.bazaarvoice.bvandroidsdk:recommendations:3.0.0'
 }
 repositories {
-    mavenLocal()
+    mavenCentral()
 }
 ```
 
