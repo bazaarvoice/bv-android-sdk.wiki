@@ -44,3 +44,24 @@ public class BVApplication extends Application {
         android:name=".BVApplication">
     </application>
 ```
+
+Use the BVGetShopperProfile API
+
+At this point you should be able to fetch a shopper profile with product recommendations.
+
+Here's an example of utilizing the recommendations API:
+```java
+//init BVRecommendations with Shopper Marketing API Key
+Recommendations recs = new BVRecommendations("4qhps77enfpw3kghuu8wendy");
+recs.getRecommendedProducts(20, new Recommendations.BVRecommendationsCallback() {
+                    @Override
+                    public void onSuccess(List<BVProduct> recommendedProducts) {
+
+                    }
+
+                    @Override
+                    public void onFailure(Throwable throwable) {
+
+                    }
+                });
+```
