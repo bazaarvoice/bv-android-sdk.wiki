@@ -54,14 +54,14 @@ Here's an example of utilizing the recommendations API:
 //init BVRecommendations with Shopper Marketing API Key
 Recommendations recs = new BVRecommendations("4qhps77enfpw3kghuu8wendy");
 recs.getRecommendedProducts(20, new Recommendations.BVRecommendationsCallback() {
-                    @Override
-                    public void onSuccess(List<BVProduct> recommendedProducts) {
+    @Override
+    public void onSuccess(List<BVProduct> recommendedProducts) {
 
-                    }
+    }
 
-                    @Override
-                    public void onFailure(Throwable throwable) {
+    @Override
+    public void onFailure(Throwable throwable) {
 
-                    }
-                });
+    }
+});
 ```
