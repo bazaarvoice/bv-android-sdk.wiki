@@ -8,6 +8,18 @@ This page describes how you configure the BVRecommenationsManager in your iOS pr
 
 ## Configure the BVRecommendations Module:
 
+### Gradle
+Include Maven Central repository and add Common and Recommendations modules to dependencies
+'''gradle
+
+dependencies {
+    compile 'com.bazaarvoice.bvandroidsdk:common:3.0.0'
+    compile 'com.bazaarvoice.bvandroidsdk:recommendations:3.0.0'
+}
+repositories {
+    mavenLocal()
+}
+'''
 ### Objective-C
 
 Include the following headers in your project:
@@ -24,15 +36,6 @@ Then add the following to your AppDelegate's `didFinishLaunchingWithOptions` fun
 [BVSDKManager sharedManager].clientId = @"YOUR_CLIENT_ID";
 [BVSDKManager sharedManager].apiKeyShopperMarketing = @"YOUR_API_KEY";
 [[BVSDKManager sharedManager] setLogLevel:BVLogLevelError]; // Default is BVLogLevelError
-```
-
-### Swift
-
-Add the following to your Objective-C Bridging Header:
-
-```objective-c
-#include <BVSDK/BVRecommendations.h>
-#include <BVSDK/BVRecommendationsUI.h> // Optional only if you are using the BVRecommendationsUI SDK module
 ```
 
 ##### Set User Information
