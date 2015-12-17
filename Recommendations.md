@@ -10,7 +10,7 @@ This page describes how you configure the BVRecommenationsManager in your iOS pr
 
 ### Gradle
 Include Maven Central repository and add Common and Recommendations modules to dependencies
-'''gradle
+```gradle
 
 dependencies {
     compile 'com.bazaarvoice.bvandroidsdk:common:3.0.0'
@@ -19,7 +19,7 @@ dependencies {
 repositories {
     mavenLocal()
 }
-'''
+```
 ### Objective-C
 
 Include the following headers in your project:
