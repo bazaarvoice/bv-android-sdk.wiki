@@ -22,7 +22,7 @@ repositories {
 ```
 
 ###Java - Extend Application
-Create a class that Extends android.app.Application and initialize the SDK
+Create a class that extends android.app.Application and initialize the SDK
 ```java
 public class BVApplication extends Application {
 
@@ -31,7 +31,7 @@ public class BVApplication extends Application {
     {
         super.onCreate();
         //initialize BVSDK
-        BVSDKImpl.getInstance().initialize(this, "", BazaarEnvironment.production);
+        BVSDKImpl.getInstance().initialize(this, "yourClientId", BazaarEnvironment.production);
     }
 }
 ```
