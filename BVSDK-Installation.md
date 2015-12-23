@@ -40,3 +40,12 @@ public class BVApplication extends Application {
     }
 }
 ```
+
+###AndroidManifest - set the name of the class for the application entry and request internet permission
+```xml   
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:name=".BVApplication">
+    </application>
+```
