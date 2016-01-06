@@ -74,66 +74,42 @@ Once `setUser` has been called, Bazaarvoice's back-end systems will begin matchi
 Google Mobile Ads SDK is included within this sdk. BVAdvertising subclasses Google's various classes to provide correct user personalization, while still leaving all of Google Mobile Ads SDK power in your hands.  
 Full details on implementing Google Mobile Ads in iOS can be found [here](https://developers.google.com/mobile-ads-sdk/docs/dfp/ios/quick-start).
 ### Targeted Ads
-Targeted ads must be setup in Doubleclick For Publishers (DFP). Contact Bazaarvoice about setting up targeted ads in DFP. Replace the `adUnitId`'s below with the `adUnitId` provided to you.
+Targeted ads must be setup in Doubleclick For Publishers (DFP). Contact Bazaarvoice about setting up targeted ads in DFP. You will need to obtain an Ad Unit ID to use Ads SDK.
+
+During implementation,  use your `Ads` instance to obtain instances of `PublisherAdRequest.Builder`, `PublisherAdView`, `PublisherInterstitialAd`, and `AdLoader.Builder` instead of the respective DFP constructors. Use `BVAdListener` and `BVContentAdLoadedListener` instead of using `AdListener` and `ContentAdLoadedListener`.
 
 ##### Serving Native Ads with BVAdvertising
 See [DFP's documentation on implementing native ads](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/native) which explains the entire process in detail. It is very important to follow DFP's implementation guide to properly implement native ads.
 
-#TODO  
-During implementation, use `BVTargetedAdLoader` and `BVTargetedRequest` instead of using `GADAdLoader` and `DFPRequest`.  
+A working example is provided in the example project (`Insert Demo here`)
 
-A working example is provided in the example project (`NativeDemoViewController.m`) and summarized below:
-
-```objective-c
-#import <BVSDK/BVAdvertising.h>
-// . . .
-@interface NativeDemoViewController()<GADNativeContentAdLoaderDelegate>
-// . . .
-@property BVTargetedAdLoader* adLoader;
-// . . .
-self.adLoader = [[BVTargetedAdLoader alloc]
-                    initWithAdUnitID:@"/6499/example/native" //Test adUnitId. Replace with your targeted adUnitId.
-                    rootViewController:self
-                    adTypes:@[ kGADAdLoaderAdTypeNativeContent ] 
-                    options:nil];
-        /* possibly any combination of : kGADAdLoaderAdTypeNativeContent, kGADAdLoaderAdTypeNativeCustomTemplate, kGADAdLoaderAdTypeNativeAppInstall */
-    
-    [self.adLoader setDelegate:self];
-    BVTargetedRequest* request = [self.adLoader getTargetedRequest];
-    [self.adLoader loadRequest:request];
-// . . .
-#pragma mark - GADNativeContentAdLoaderDelegate
-- (void)adLoader:(GADAdLoader *)adLoader didReceiveNativeContentAd:(GADNativeContentAd *)nativeContentAd {
-    [self showAd:nativeContentAd];
-}
-```
 ##### Serving Banner Ads with BVAdvertising
-See [DFP's documentation on implementing Banner Ads](https://developers.google.com/mobile-ads-sdk/docs/dfp/ios/quick-start#your_first_banner_request) which fully explains the process. It is very important to follow DFP's implementation guide to properly implement banner ads.  
-During implementation, use `BVTargetedBannerView` instead of using `DFPBannerView`.  
+See [DFP's documentation on implementing Banner Ads](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/banner) which fully explains the process. It is very important to follow DFP's implementation guide to properly implement banner ads.  
 
-A working example is provided in the example project (`BannerDemoViewController.m`).
+A working example is provided in the example project (`Insert Demo Here`).
 
 ##### Serving Interstitial Ads with BVAdvertising
-See [DFP's documentation on Interstitial Ads](https://developers.google.com/mobile-ads-sdk/docs/dfp/ios/interstitial) which explains the entire process of creating an interstitial ad. It is very important to follow DFP's implementation guide to properly implement interstitial ads.  
-During implementation, use `BVTargetingInterstitial` instead of using `DFPInterstitial`.  
+See [DFP's documentation on Interstitial Ads](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/interstitial) which explains the entire process of creating an interstitial ad. It is very important to follow DFP's implementation guide to properly implement interstitial ads.  
 
-A working example is provided in the example project (`InterstitialDemo.m`).
+A working example is provided in the example project (`Insert Demo Here`).
 
 ---
 ### Contextual Interests
 
-BVAdvertising is structured around categories that products belong to. The list is fully defined in `BVContextualInterests.h`. It is split into two tiers, with about 30 *tier one* categories, all with multiple sub-categories (*tier two*).  
+BVAdvertising is structured around categories that products belong to. The list is fully defined in `ContextualInterests.java`. It is split into two tiers, with about 30 *tier one* categories, all with multiple sub-categories (*tier two*).  
 For example, the Women's dresses section of a Target store would correspond to:
-* *tier one:* `tierOneApparelAndAccessories`
-* *tier two:* `tierTwoApparelAndAccessoriesWomensDresses`  
+* *tier one:* `TierOneApparelAndAccessories`
+* *tier two:* `TierTwoApparelAndAccessoriesWomensDresses`  
 
 Similarly, the Television section of a BestBuy store would correspond to:
-* *tier one:* `tierOneConsumerElectronics`
-* *tier two:* `tierTwoConsumerElectronicsTelevisions`  
+* *tier one:* `TierOneConsumerElectronics`
+* *tier two:* `TierTwoConsumerElectronicsTelevisions`  
 
 **NOTE:** All *tier two* categories are extensions of their *tier one* category names. Contextual Interest categories are used while sending location information to BVAdvertising, as defined below.
 
 ---
+
+###TODO
 ### BVAdvertising + User Location
 
 BVAdvertising provides many ways to integrate location data into a shopper's profile.  
