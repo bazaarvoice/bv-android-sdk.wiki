@@ -58,7 +58,7 @@ Once `setUser` has been called, Bazaarvoice's back-end systems will begin matchi
 ---
 ## Google Mobile Ads
 Google Mobile Ads SDK is included within this sdk. BVAdvertising subclasses Google's various classes to provide correct user personalization, while still leaving all of Google Mobile Ads SDK power in your hands.  
-Full details on implementing Google Mobile Ads in iOS can be found [here](https://developers.google.com/mobile-ads-sdk/docs/dfp/ios/quick-start).
+Full details on implementing Google Mobile Ads in iOS can be found [here](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/quick-start).
 ### Targeted Ads
 Targeted ads must be setup in Doubleclick For Publishers (DFP). Contact Bazaarvoice about setting up targeted ads in DFP. You will need to obtain an Ad Unit ID to use Ads SDK.
 
