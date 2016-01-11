@@ -4,7 +4,7 @@ The Advertising module allows use of Bazaarvoice's powerful shopper segment data
 
 ### App Gradle - Add dependencies
 
-Refer to [[Installation]] for full instructions.
+Refer to [Installation](Installation) for full instructions.
 
 Include Maven Central repository and add Common and Advertising modules to dependencies
 ```gradle
