@@ -56,7 +56,7 @@ Recommendations recs = new BVRecommendations("YOUR_API_KEY");
 
 #### Set User Information
 
-Once a Recommendations instance has been created, you can also set an authenticated user for profile matching. Please refer to [BVSDK User Authentication](BVSDK-UserAuthentication) for steps on how to accomplish this.
+Once a Recommendations instance has been created, you can also set an authenticated user for profile matching. Please refer to [User Authentication](User-Authentication) for steps on how to accomplish this.
 
 This step is not required, however the end-user may recieve trending product recommendations over personalized recommendations.
 
