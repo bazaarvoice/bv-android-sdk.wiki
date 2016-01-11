@@ -2,4 +2,5 @@
 * [Installation](./BVSDK-Installation)
 * [Module Configuration](./BVSDK-Module-Configuration)
   * [Advertising](./Advertising)
+  * [Conversations](./Conversations)
   * [Recommendations](./Recommendations) (BETA!)
