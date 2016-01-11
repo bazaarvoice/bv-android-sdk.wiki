@@ -31,7 +31,7 @@ public class BVApplication extends Application {
     {
         super.onCreate();
         //initialize BVSDK
-        BVSDK.init(this, "yourClientId", BazaarEnvironment.production);
+        BVSDK.init(this, "YOUR_CLIENT_ID", BazaarEnvironment.production);
     }
 }
 ```
