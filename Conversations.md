@@ -19,4 +19,4 @@ repositories {
 ```
 
 Your app is now configured to use the Conversations API for retrieving and posting product review content.
-With the `Conversations` module you will be leveraging `BazaarRequest` and `BazaarParams` subclasses to construct Bazaarvoice Conversations API calls which can be found [here](https://developer.bazaarvoice.com/docs/read/conversations)  
+With the `Conversations` module you will be leveraging `BazaarRequest` and `BazaarParams` subclasses to construct [Bazaarvoice Conversations API](https://developer.bazaarvoice.com/docs/read/conversations) calls.
