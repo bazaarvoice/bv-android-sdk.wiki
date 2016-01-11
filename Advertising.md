@@ -2,8 +2,6 @@
 
 The Advertising module allows use of Bazaarvoice's powerful shopper segment data with Google Mobile Ads. The BVAdvertising is architected so that you can use all aspects of the [DFP (Doubleclick For Publishers) SDK](https://developers.google.com/mobile-ads-sdk/docs/dfp/ios/quick-start) easily, with Bazaarvoice's shopper segment functionality built in.
 
-### Configure the Advertising Module: 
-
 ### App Gradle - Add dependencies
 Include Maven Central repository and add Common and Recommendations modules to dependencies
 ```gradle
@@ -14,21 +12,6 @@ dependencies {
 }
 repositories {
     mavenCentral()
-}
-```
-
-###Java - Extend Application
-Create a class that extends android.app.Application and initialize the SDK
-```java
-public class BVApplication extends Application {
-
-    @Override
-    public void onCreate()
-    {
-        super.onCreate();
-        //initialize BVSDK
-        BVSDK.init(this, "YOUR_CLIENT_ID", BazaarEnvironment.production);
-    }
 }
 ```
 
