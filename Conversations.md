@@ -18,4 +18,4 @@ repositories {
 }
 ```
 
-Your app is not configured to use the Conversations API for retrieving and posting product review content!
+Your app is now configured to use the Conversations API for retrieving and posting product review content!
