@@ -1,6 +1,6 @@
 * [Home](./Home)
-* [Installation](./BVSDK-Installation)
-* [Module Configuration](./BVSDK-Module-Configuration)
+* [Installation](./Installation)
+* [Module Configuration](./Module-Configuration)
   * [Advertising](./Advertising)
   * [Conversations](./Conversations)
   * [Recommendations](./Recommendations) (BETA!)
