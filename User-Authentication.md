@@ -2,6 +2,8 @@ Both the Advertising and Recommendations modules support adding an authenticated
 
 Once a user is authenticated inside your user login workflow, the user authentication token can be set via an `Ads` or `Recommendations` instance. 
 
+### Example - using Ads
+
 We will be using the `Ads` module as an example below:
 
 >**NOTE:** The userAuthString created with [your existing Bazaarvoice implementation logic](http://knowledge.bazaarvoice.com/wp-content/conversations/en_US/KB/Default.htm#Authentication/Site_authentication/Tech_integration_site_auth.htm%23Generate) needs to be given to an `Ads` instance. However, the steps to encrypt your userAuthString are still applicable even if you are not a Conversations client.
