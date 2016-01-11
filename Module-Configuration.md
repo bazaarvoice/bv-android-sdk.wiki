@@ -6,4 +6,3 @@ For configuration options, please see the BVSDK module page you are interested i
 * [Advertising](Advertising)
 * [Conversations](Conversations)
 * [Recommendations](Recommendations)
-* [User Authentication](User Authentication)
