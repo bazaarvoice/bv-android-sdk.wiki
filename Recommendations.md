@@ -21,7 +21,7 @@ repositories {
 }
 ```
 
-###Java - Extend Application
+### Java - Extend Application
 Create a class that extends android.app.Application and initialize the SDK
 ```java
 public class BVApplication extends Application {
@@ -36,7 +36,7 @@ public class BVApplication extends Application {
 }
 ```
 
-###AndroidManifest - set the name of the class for the application entry and request internet permission
+### AndroidManifest - set the name of the class for the application entry and request internet permission
 ```xml   
     <uses-permission android:name="android.permission.INTERNET" />
 
@@ -45,14 +45,34 @@ public class BVApplication extends Application {
     </application>
 ```
 
-Use the BVGetShopperProfile API
+## Use the Recommendations API
+
+#### Create a Recommendations sdk instance
+
+```java
+//init Recommendations with Shopper Marketing API Key
+Recommendations recs = new BVRecommendations("YOUR_API_KEY");
+```
+
+#### Set User Information
+
+Once a Recommendations instance has been created, you can also set an authenticated user for profile matching. Please refer to [BVSDK User Authentication](BVSDK-UserAuthentication) for steps on how to accomplish this.
+
+This step is not required, however the end-user may recieve trending product recommendations over personalized recommendations.
+
+To set authenticated user call setUserWithAuthString on you Recommendations instance
+
+```java
+recs.setUserWithAuthString("aa05cf391c8d4738efb4d05f7b2ad7ce7573657269643d4f6d6e694368616e6e656c50726f66696c65313226656d61696c3d6a61736f6e406a61736f6e2e636f6d");
+```
+
+#### Get Recommendations
 
 At this point you should be able to fetch a shopper profile with product recommendations.
 
 Here's an example of utilizing the recommendations API:
 ```java
 //init BVRecommendations with Shopper Marketing API Key
-Recommendations recs = new BVRecommendations("YOUR_API_KEY");
 recs.getRecommendedProducts(20, new Recommendations.BVRecommendationsCallback() {
     @Override
     public void onSuccess(List<BVProduct> recommendedProducts) {
