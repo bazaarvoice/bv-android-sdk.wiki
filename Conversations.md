@@ -11,7 +11,7 @@ Include Maven Central repository and add Common and Advertising modules to depen
 
 dependencies {
     compile 'com.bazaarvoice.bvandroidsdk:common:3.0.0'
-    compile 'com.bazaarvoice.bvandroidsdk:Conversations:3.0.0'
+    compile 'com.bazaarvoice.bvandroidsdk:conversations:3.0.0'
 }
 repositories {
     mavenCentral()
