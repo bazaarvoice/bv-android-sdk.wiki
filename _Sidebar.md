@@ -4,3 +4,4 @@
   * [Advertising](./Advertising)
   * [Conversations](./Conversations)
   * [Recommendations](./Recommendations) (BETA!)
+  * [User Authentication](./User-Authentication)
