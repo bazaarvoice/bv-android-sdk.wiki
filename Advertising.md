@@ -66,17 +66,17 @@ During implementation,  use your `Ads` instance to obtain instances of `Publishe
 ##### Serving Native Ads with BVAdvertising
 See [DFP's documentation on implementing native ads](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/native) which explains the entire process in detail. It is very important to follow DFP's implementation guide to properly implement native ads.
 
-A working example is provided in the example project (`Insert Demo here`)
+A working example is provided in the example project in (`NativeAdFragment`)
 
 ##### Serving Banner Ads with BVAdvertising
 See [DFP's documentation on implementing Banner Ads](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/banner) which fully explains the process. It is very important to follow DFP's implementation guide to properly implement banner ads.  
 
-A working example is provided in the example project (`Insert Demo Here`).
+A working example is provided in the example project in (`BannerAdFragment`).
 
 ##### Serving Interstitial Ads with BVAdvertising
 See [DFP's documentation on Interstitial Ads](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/interstitial) which explains the entire process of creating an interstitial ad. It is very important to follow DFP's implementation guide to properly implement interstitial ads.  
 
-A working example is provided in the example project (`Insert Demo Here`).
+A working example is provided in the example project (`InterstitialAdFragment`).
 
 ---
 ### Contextual Interests
@@ -94,13 +94,12 @@ Similarly, the Television section of a BestBuy store would correspond to:
 
 ---
 
-###TODO
-### BVAdvertising + User Location
+### Ads + User Location
 
-BVAdvertising provides many ways to integrate location data into a shopper's profile.  
-All location related methods can be found in `BVLocationEventsHelper.h`, but a couple notes:
-* **All location methods have `contextualTier1` and `contextualTier2` parameters. This allows you to send all location->interest mapping information available to BVAdvertising in order to give the shopper the best profile possible.** See `BVContextualInterests.h` for a generated list of Contextual Tier 1 and Tier 2 strings.
-* We define methods that correlate strongly to `CLLocationManagerDelegate` methods -- and provide an example usage of CLLocationManager+BVAdvertising inside the `LocationExample` file. 
-* We also define methods that correlate strongly to Gimbal Beacon delegate methods, specifically `GMBLPlaceManagerDelegate` and `GMBLBeaconManagerDelegate`. Similarly, we provide an example usage of Gimbal+BVAdvertising in the `GimbalExample` file.  
+Ads provides many ways to integrate location data into a shopper's profile.  
+All location related methods can be found in `Ads.java`, but a couple notes:
+* **All location methods have `contextualTier1` and `contextualTier2` parameters. This allows you to send all location->interest mapping information available to Ads in order to give the shopper the best profile possible.** See `ContextualInterests.java` for a generated list of Contextual Tier 1 and Tier 2 strings.
+* We define methods that correlate strongly to `LocationListener` interface methods -- and provide an example usage of CLLocationManager+BVAdvertising inside the `EXAMPLE` file. 
+* We also define methods that correlate strongly to Gimbal `PlaceEventListener` interface methods. Similarly, we provide an example usage of Gimbal+BVAdvertising in the `EXAMPLE` file.  
 
 ---
