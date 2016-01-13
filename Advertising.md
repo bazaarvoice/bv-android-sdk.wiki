@@ -17,12 +17,6 @@ repositories {
     mavenCentral()
 }
 ```
-
-### Set User Information
-
-Once a user is authenticated inside your user login workflow, set user information inside the `BVSDKManager sharedManager` object. 
-
->**NOTE:** The userAuthString created with [your existing Bazaarvoice implementation logic](http://knowledge.bazaarvoice.com/wp-content/conversations/en_US/KB/Default.htm#Authentication/Site_authentication/Tech_integration_site_auth.htm%23Generate) needs to be given to the `BVSDKManager sharedManager` object. However, the steps to encrypt your userAuthString are still applicable even if you are not a Conversations client.
   
 ### Instantiating the Ads SDK
 
