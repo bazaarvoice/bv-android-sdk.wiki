@@ -27,16 +27,23 @@ repositories {
 ```
 
 ###Java - Extend Application
-Create a class that extends android.app.Application and initialize the SDK
+Create a class that extends android.app.Application and initialize the SDK using its builder. Full list of build options are found in `BVSDK.java`
+
 ```java
 public class BVApplication extends Application {
 
     @Override
-    public void onCreate()
-    {
+    public void onCreate(){
         super.onCreate();
-        //initialize BVSDK
-        BVSDK.init(this, "YOUR_CLIENT_ID", BazaarEnvironment.production);
+
+        // Builder used to initialize the Bazaarvoice SDKs
+        BVSDK bvsdk = new BVSDK.Builder(this)
+                .clientId(YOUR_CLIENT_ID)
+                .shopperAdvertisingEnvironment(BazaarEnvironment.PRODUCTION)
+                .apiKeyShopperAdvertising(YOUR_SHOPPER_ADVERTISING_API_KEY)
+                .apiKeyConversations(YOUR_CONVERSATIONS_KEY)
+                .logLevel(BVLogLevel.INFO)
+                .build();
     }
 }
 ```
