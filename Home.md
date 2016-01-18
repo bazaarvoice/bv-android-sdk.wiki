@@ -3,7 +3,7 @@ Welcome to the Bazaarvoice SDK (BVSDK)! The BVSDK provides a modular SDK archite
 
 ## Getting Started
 
->**TL;DR;** If you are new to the BVSDK and just want to jump into the code, checkout an overview of the [example projects](./BVSDK-Examples) and how to run them.
+>**TL;DR;** If you are new to the BVSDK and just want to jump into the code, checkout an overview of the [example projects](./Examples) and how to run them.
 
 1. Procure your API Key and Client Id
    * If using the Conversations module and don't have a `conversationsPassKey` already, visit [Bazaarvoice Developer Portal](http://developer.bazaarvoice.com) to obtain a key.
