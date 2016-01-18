@@ -10,7 +10,7 @@ Each module of the SDK contains one or more sample projects that provide a pre-c
 
 ## Sample Projects
 
-The examples are located in their respective package within the main app package `com.example.bazaarvoice.bv_android_sdk_3` of the project:
+The examples are located in their respective package within /app/src/main/java/com/example/bazaarvoice/bv_android_sdk_3:
 
 | Package | BV Module | Summary |
 | ------------ | ------------- | ---------------------------------------------------------- |
