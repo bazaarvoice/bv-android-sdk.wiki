@@ -1,18 +1,12 @@
 Each module of the SDK contains one or more sample projects that provide a pre-configured applications with API key and some sample data. The examples are a good way to quicky understand how the BVSDK works with real code.
 
-## Configuring the Examples (with CocoaPods)
+## Configuring the Examples
 
-1. Make sure that you have installed [Cocoapods](https://cocoapods.org).
+1. Make sure that you open the project using Android Studio.
 
-2. For each example you must run `pod install` from the Terminal in the folder of the example you want to run.
-
-3. One you have executed `pod install` successfully, you can open the corresponding `<project>.xcworkspace` file with XCode.
-
-4. Select the build target from the project's menu bar:
-
-  [[/img/project_target_selector.png]]
-
-5. Run the project (`⌘+R`).
+2. Create an emulator with API version 15 or greater. For full functionality the emulator should have Google Play Services installed. 
+ 
+5. Run the app.
 
 ## Sample Projects
 
