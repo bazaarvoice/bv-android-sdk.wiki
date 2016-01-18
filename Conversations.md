@@ -1,6 +1,6 @@
 ## Summary
 
-This page describes the configuration in your Android project so you can being to use the Conversations API in your aplications. A more in-depth, step-by-step tutorial is provided in [BVConversations Tutorial](Conversations-Tutorial).
+This page describes the configuration in your Android project so you can being to use the Conversations API in your aplications. A more in-depth, step-by-step tutorial is provided in [Conversations Tutorial](Conversations-Tutorial).
 
 ### App Gradle - Add dependencies
 
