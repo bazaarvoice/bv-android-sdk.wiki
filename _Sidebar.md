@@ -5,4 +5,5 @@
   * [Conversations](./Conversations)
   * [Recommendations](./Recommendations) (BETA!)
 * [User Authentication](./User-Authentication)
+* [Examples](./Examples)
 * [Support](./Support)
