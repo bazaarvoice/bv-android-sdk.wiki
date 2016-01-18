@@ -51,7 +51,7 @@ Now we are ready to set up our API and client ID and initialize the BVSDK.
         }
     }
     ```
-1. Open **AndroidManifest.xml and set the name of the class for the application entry and request internet permission
+1. Open **AndroidManifest.xml** and set the name of the class for the application entry and request internet permission
 
     ```xml
     <uses-permission android:name="android.permission.INTERNET" />
@@ -94,4 +94,4 @@ At this point you should have the BVSDK installed and initialized, so we can now
 
 	[[/img/conv_tut_final_run.png]]
 
-	In order the get more familiar with the Conversations module APIs, you should become familiar with the `BVGet` and `BVPost` classes which are used to construt all the Conversations API calls. All explore the [Examples](BVSDK-Examples) in the `Examples/` folder of the SDK from this repository.
+	In order the get more familiar with the Conversations module APIs, you should become familiar with the `BazaarRequest` and `BazaarParams` classes and subclasses which are used to construct all the Conversations API calls. Review [Examples](BVSDK-Examples) in the `ads` package within the main app package `com.example.bazaarvoice.bv_android_sdk_3` of the project.
