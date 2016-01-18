@@ -3,7 +3,7 @@
 * [Module Configuration](./Module-Configuration)
   * [Advertising](./Advertising)
   * [Conversations](./Conversations)
-    * [Conversations Tutorial](./BVConversations-Tutorial)
+    * [Conversations Tutorial](./Conversations-Tutorial)
   * [Recommendations](./Recommendations) (BETA!)
 * [User Authentication](./User-Authentication)
 * [Examples](./Examples)
