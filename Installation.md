@@ -1,15 +1,15 @@
 # Overview
 
-The BVSDK is comprised of a core SDK (BVCore) and 4 optional SDK modules that can be installed. 
+The BVSDK is comprised of a core SDK (Common) and 4 optional SDK modules that can be installed. 
 
-* **Product Recommendations (BVRecommendations) and Recommendations UI (BVRecommendationsUI)** - Provides access to Bazaarvoice product recommendations. It also provides three easy-to-use views to set up product recommendations with low effort.
-* **Targeted Advertising (BVAdvertising)** - Provides access to highly targeted advertising, powered by Google Mobile Ads.
-* **Conversations (BVConversations)** - Provides access to Bazaarvoice's Conversations platform, to consume and contribute ratings & reviews, questions & answers, photos, videos, user stories, etc.
+* **Product Recommendations (Recommendations)** - Provides access to Bazaarvoice product recommendations
+* **Targeted Advertising (Advertising)** - Provides access to highly targeted advertising, powered by DoubleClick for Publishers.
+* **Conversations (Conversations)** - Provides access to Bazaarvoice's Conversations platform, to consume and contribute ratings & reviews, questions & answers, photos, videos, user stories, etc.
 >**Product Recommendations is currently in BETA! If you would like to participate in the Beta Pilot Program, please contact [Mobile Development at Bazaarvoice](mailto:mobilecoreteam@bazaarvoice.com)**
 
 This page describes how you configure the Recommendations in your Android Studio project so you can begin to use the funcionality of the Recommendations SDK module.
 
-**NOTE:** Make sure you have your API Key and Client ID before configuring the managers!
+**NOTE:** Make sure you have your API Key and Client ID before configuring the components!
 
 ## Installation:
 
