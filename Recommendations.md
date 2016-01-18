@@ -9,7 +9,10 @@ This page describes how you configure the Recommendations in your Android Studio
 ## Configure the Recommendations Module:
 
 ### App Gradle - Add dependencies
-Include Maven Central repository and add Common and Recommendations modules to dependencies
+
+Refer to [Installation](Installation) for full instructions.
+
+Include Maven Central repository and add Common and Advertising modules to dependencies
 ```gradle
 
 dependencies {
@@ -21,49 +24,25 @@ repositories {
 }
 ```
 
-### Java - Extend Application
-Create a class that extends android.app.Application and initialize the SDK
-```java
-public class BVApplication extends Application {
-
-    @Override
-    public void onCreate()
-    {
-        super.onCreate();
-        //initialize BVSDK
-        BVSDK.init(this, "YOUR_CLIENT_ID", BazaarEnvironment.production);
-    }
-}
-```
-
-### AndroidManifest - set the name of the class for the application entry and request internet permission
-```xml   
-    <uses-permission android:name="android.permission.INTERNET" />
-
-    <application
-        android:name=".BVApplication">
-    </application>
-```
-
 ## Use the Recommendations API
 
 #### Create a Recommendations sdk instance
 
 ```java
-//init Recommendations with Shopper Marketing API Key
-Recommendations recs = new BVRecommendations("YOUR_API_KEY");
+//init Recommendations
+Recommendations recs = new BVRecommendations();
 ```
 
 #### Set User Information
 
 Once a Recommendations instance has been created, you can also set an authenticated user for profile matching. Please refer to [User Authentication](User-Authentication) for steps on how to accomplish this.
 
-This step is not required, however the end-user may recieve trending product recommendations over personalized recommendations.
+This step is not required, however the end-user may receive trending product recommendations over personalized recommendations.
 
 To set authenticated user call setUserWithAuthString on you Recommendations instance
 
 ```java
-recs.setUserWithAuthString("aa05cf391c8d4738efb4d05f7b2ad7ce7573657269643d4f6d6e694368616e6e656c50726f66696c65313226656d61696c3d6a61736f6e406a61736f6e2e636f6d");
+BVSDK.getInstance().setUserAuthString(aa05cf391c8d4738efb4d05f7b2ad7ce7573657269643d4f6d6e694368616e6e656c50726f66696c65313226656d61696c3d6a61736f6e406a61736f6e2e636f6d);
 ```
 
 #### Get Recommendations
