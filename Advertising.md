@@ -1,6 +1,6 @@
 ## Summary
 
-The Advertising module allows use of Bazaarvoice's powerful shopper segment data with Google Mobile Ads. The BVAdvertising is architected so that you can use all aspects of the [DFP (Doubleclick For Publishers) SDK](https://developers.google.com/mobile-ads-sdk/docs/dfp/ios/quick-start) easily, with Bazaarvoice's shopper segment functionality built in.
+The Advertising module allows use of Bazaarvoice's powerful shopper segment data with Google Mobile Ads. The BVAdvertising is architected so that you can use all aspects of the [DFP (Doubleclick For Publishers) SDK](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/quick-start) easily, with Bazaarvoice's shopper segment functionality built in.
 
 ### App Gradle - Add dependencies
 
@@ -20,7 +20,7 @@ repositories {
   
 ### Instantiating the Ads SDK
 
-The Ads SDK must be instantiated with your valid Bazaarvoice Shopper Advertising API key. For optimal performance manage a single instance at a time. Below is an example of how to instantiate the Ads component:
+The Ads SDK must be instantiated with your valid Bazaarvoice Shopper Advertising API key which you provided when BVSDK was built. Below is an example of how to instantiate the Ads component:
 
 ```java
 import com.bazaarvoice.bvandroidsdk.Ads;
@@ -32,7 +32,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        ads = new BVAds("YOUR_API_KEY");
+        ads = new BVAds();
     }
 }
 ```
@@ -40,43 +40,43 @@ public class MainActivity extends Activity {
 
 Once a user is authenticated inside your user login workflow, set user information on your `Ads` instance. 
 
->**NOTE:** The userAuthString created with [your existing Bazaarvoice implementation logic](http://knowledge.bazaarvoice.com/wp-content/conversations/en_US/KB/Default.htm#Authentication/Site_authentication/Tech_integration_site_auth.htm%23Generate) needs to be given to the `Ads` instance. However, the steps to encrypt your userAuthString are still applicable even if you are not a Conversations client.
+>**NOTE:** The userAuthString created with [your existing Bazaarvoice implementation logic](http://knowledge.bazaarvoice.com/wp-content/conversations/en_US/KB/Default.htm#Authentication/Site_authentication/Tech_integration_site_auth.htm%23Generate) needs to be given to the `BVSDK` instance. However, the steps to encrypt your userAuthString are still applicable even if you are not a Conversations client.
 
 ### Adding information about the user 
  
-The user auth string is an encrypted query string. In the documentation above, `date=2007­0527&userid=ID12345` is used as an example. This is then encrypted/signed appropriately, for security. You should add information (such as identity, demographics) in this query string, for example: `date=2007­0527&userid=ID12345&facebookId=abc123&age=28&gender=female`. Allowed keys (*userid,age, email, facebookId, gender, twitterId) are defined in `SomeFile.java`. This information can then be safely passed to an Ads instance like below:
+The user auth string is an encrypted query string. In the documentation above, `date=2007­0527&userid=ID12345` is used as an example. This is then encrypted/signed appropriately, for security. You should add information (such as identity, demographics) in this query string, for example: `date=2007­0527&userid=ID12345&facebookId=abc123&age=28&gender=female`. Allowed keys (*userid, age, email, facebookId, gender, twitterId). This information can then be safely passed to the BVSDK instance like below:
 
 ### Example Auth String - for testing purposes
 
 This user below interested in "pets", "powersports", "gamefish" and others. See the Contextual Interests section below for further explanation. Following the example above:
 ```java
-ads.setUserWithAuthString(aa05cf391c8d4738efb4d05f7b2ad7ce7573657269643d4f6d6e694368616e6e656c50726f66696c65313226656d61696c3d6a61736f6e406a61736f6e2e636f6d);
+BVSDK.getInstance().setUserAuthString(aa05cf391c8d4738efb4d05f7b2ad7ce7573657269643d4f6d6e694368616e6e656c50726f66696c65313226656d61696c3d6a61736f6e406a61736f6e2e636f6d);
 ```
-Once `setUserWithAuthString` has been called, Bazaarvoice's back-end systems will begin matching data to this user's profile. This process is near real-time, but not instant. The SDK will poll to update the user profile and should reflect the user's interests within seconds.
+Once `setUserAuthString` has been called, Bazaarvoice's back-end systems will begin matching data to this user's profile. This process is near real-time, but not instant. The SDK will poll to update the user profile and should reflect the user's interests within seconds.
 
 ---
 ## Google Mobile Ads
 Google Mobile Ads SDK is included within this sdk. BVAdvertising subclasses Google's various classes to provide correct user personalization, while still leaving all of Google Mobile Ads SDK power in your hands.  
-Full details on implementing Google Mobile Ads in iOS can be found [here](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/quick-start).
+Full details on implementing Google Mobile Ads for Android can be found [here](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/quick-start).
 ### Targeted Ads
 Targeted ads must be setup in Doubleclick For Publishers (DFP). Contact Bazaarvoice about setting up targeted ads in DFP. You will need to obtain an Ad Unit ID to use Ads SDK.
 
 During implementation,  use your `Ads` instance to obtain instances of `PublisherAdRequest.Builder`, `PublisherAdView`, `PublisherInterstitialAd`, and `AdLoader.Builder` instead of the respective DFP constructors. Use `BVAdListener` and `BVContentAdLoadedListener` instead of using `AdListener` and `ContentAdLoadedListener`.
 
-##### Serving Native Ads with BVAdvertising
+##### Serving Native Ads with Advertising
 See [DFP's documentation on implementing native ads](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/native) which explains the entire process in detail. It is very important to follow DFP's implementation guide to properly implement native ads.
 
-A working example is provided in the example project in (`NativeAdFragment`)
+A working example is provided in the example project in (`NativeAdActivity`)
 
-##### Serving Banner Ads with BVAdvertising
+##### Serving Banner Ads with Advertising
 See [DFP's documentation on implementing Banner Ads](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/banner) which fully explains the process. It is very important to follow DFP's implementation guide to properly implement banner ads.  
 
-A working example is provided in the example project in (`BannerAdFragment`).
+A working example is provided in the example project in (`BannerAdActivity`).
 
-##### Serving Interstitial Ads with BVAdvertising
+##### Serving Interstitial Ads with Advertising
 See [DFP's documentation on Interstitial Ads](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/interstitial) which explains the entire process of creating an interstitial ad. It is very important to follow DFP's implementation guide to properly implement interstitial ads.  
 
-A working example is provided in the example project (`InterstitialAdFragment`).
+A working example is provided in the example project (`InterstitialAdActivity`).
 
 ---
 ### Contextual Interests
@@ -99,7 +99,7 @@ Similarly, the Television section of a BestBuy store would correspond to:
 Ads provides many ways to integrate location data into a shopper's profile.  
 All location related methods can be found in `Ads.java`, but a couple notes:
 * **All location methods have `contextualTier1` and `contextualTier2` parameters. This allows you to send all location->interest mapping information available to Ads in order to give the shopper the best profile possible.** See `ContextualInterests.java` for a generated list of Contextual Tier 1 and Tier 2 strings.
-* We define methods that correlate strongly to `LocationListener` interface methods -- and provide an example usage of CLLocationManager+BVAdvertising inside the `EXAMPLE` file. 
-* We also define methods that correlate strongly to Gimbal `PlaceEventListener` interface methods. Similarly, we provide an example usage of Gimbal+BVAdvertising in the `EXAMPLE` file.  
+* We define methods that correlate strongly to `LocationListener` interface methods -- and provide an example usage within `LocationManagerExmaple.java'. 
+* We also define methods that correlate strongly to Gimbal `PlaceEventListener` interface methods. Similarly, we provide an example usage within `GimbalExample.java`.  
 
 ---
