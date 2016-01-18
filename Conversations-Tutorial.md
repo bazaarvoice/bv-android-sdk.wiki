@@ -14,7 +14,6 @@ For this tutorial, we'll create a simple Single View based application using And
 
    Provide an **Application name** and then hit **Next** taking all the defaults until you are able to press **Finish**.
 
-   [[/img/conv_tut_new_project.png]]
 
 ## Initialize the BVSDK
 
@@ -24,44 +23,44 @@ Now we are ready to set up our API and client ID and initialize the BVSDK.
 
   >**TIP:** If you do not have a key yet and just want to get familiar with the SDK you can use a conversations key value of `kuy3zj9pr3n7i0wxajrzj04xo`, a clientId of `apitestcustomer`, and BazaarEnvironment.STAGING environment.
 
-```java
-package com.example.bazaarvoice.conversationstutorial;
+    ```java
+    package com.example.bazaarvoice.conversationstutorial;
 
-import android.app.Application;
+    import android.app.Application;
 
-import com.bazaarvoice.bvandroidsdk.BVLogLevel;
-import com.bazaarvoice.bvandroidsdk.BVSDK;
-import com.bazaarvoice.bvandroidsdk.BazaarEnvironment;
+    import com.bazaarvoice.bvandroidsdk.BVLogLevel;
+    import com.bazaarvoice.bvandroidsdk.BVSDK;
+    import com.bazaarvoice.bvandroidsdk.BazaarEnvironment;
 
-/**
- * Created by Bazaarvoice on 1/18/16.
- */
-public class BVApplication  extends Application {
+    /**
+     * Created by Bazaarvoice on 1/18/16.
+    */
+    public class BVApplication  extends Application {
 
-    @Override
-    public void onCreate(){
-        super.onCreate();
+        @Override
+        public void onCreate(){
+            super.onCreate();
 
-        // Builder used to initialize the Bazaarvoice SDKs
-        BVSDK bvsdk = new BVSDK.Builder(this)
-                .clientId(YOUR_CLIENT_ID)
-                .shopperAdvertisingEnvironment(BazaarEnvironment.PRODUCTION)
-                .apiKeyConversations(YOUR_CONVERSATIONS_KEY)
-                .logLevel(BVLogLevel.INFO)
-                .build();
+            // Builder used to initialize the Bazaarvoice SDKs
+            BVSDK bvsdk = new BVSDK.Builder(this)
+                    .clientId(YOUR_CLIENT_ID)
+                    .shopperAdvertisingEnvironment(BazaarEnvironment.PRODUCTION)
+                    .apiKeyConversations(YOUR_CONVERSATIONS_KEY)
+                    .logLevel(BVLogLevel.INFO)
+                    .build();
+        }
     }
-}
-```
-2. Open **AndroidManifest.xml and set the name of the class for the application entry and request internet permission
+    ```
+1. Open **AndroidManifest.xml and set the name of the class for the application entry and request internet permission
 
-```xml
-<uses-permission android:name="android.permission.INTERNET" />
+    ```xml
+    <uses-permission android:name="android.permission.INTERNET" />
 
-    <application
-        android:name=".BVApplication">
-        ...
-```
-2. Build and run your app to make sure it is error free and loads "Hello World!".
+        <application
+            android:name=".BVApplication">
+            ...
+    ```
+1. Build and run your app to make sure it is error free and loads "Hello World!".
 
 ## Construct the API Request
 
@@ -71,26 +70,26 @@ At this point you should have the BVSDK installed and initialized, so we can now
 
 2. Make an API call.
 
-	In the `onCreate` method make an API call to get some reviews and use an **OnBazaarResponse** callback to output the result to the console
+    In the `onCreate` method make an API call to get some reviews and use an **OnBazaarResponse** callback to output the result to the console
 
-```java
-        BazaarRequest request = new BazaarRequest();
-        request.sendDisplayRequest(RequestType.REVIEWS, null, new OnBazaarResponse() {
-            @Override
-            public void onResponse(String url, JSONObject response) {
-                try {
-                    Log.d("MainActivity", response.toString(1));
-                } catch (JSONException e) {
-                    e.printStackTrace();
-                }
+    ```java
+    BazaarRequest request = new BazaarRequest();
+    request.sendDisplayRequest(RequestType.REVIEWS, null, new OnBazaarResponse() {
+        @Override
+        public void onResponse(String url, JSONObject response) {
+            try {
+                Log.d("MainActivity", response.toString(1));
+            } catch (JSONException e) {
+                e.printStackTrace();
             }
+        }
 
-            @Override
-            public void onException(String message, Throwable exception) {
-                //handle exception
-            }
-        });
-```
+        @Override
+        public void onException(String message, Throwable exception) {
+            //handle exception
+        }
+    });
+    ```
 3. Finally, run the application and check the console for a successful API call.
 
 	[[/img/conv_tut_final_run.png]]
