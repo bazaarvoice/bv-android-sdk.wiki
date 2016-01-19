@@ -8,4 +8,5 @@
 * [User Authentication](./User-Authentication)
 * [Examples](./Examples)
 * [Unit Tests](./Unit-Tests)
+* [FAQ](./FAQ)
 * [Support](./Support)
