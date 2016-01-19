@@ -5,6 +5,7 @@ For this tutorial, we'll create a simple application using Android Studio 1.5.1
 ## Contents
 
 1. [Create the Project](#create-the-project)
+1. [Add Dependencies](#add-dependencies)
 1. [Initialize the BVSDK](#initialize-the-bvsdk)
 1. [Construct the API Request](#construct-the-api-request)
 
@@ -18,7 +19,7 @@ For this tutorial, we'll create a simple application using Android Studio 1.5.1
 
 	[[/imgs/conv_tut_name_proj.png]]
 
-## App Gradle - Add dependencies
+## Add dependencies
 
 1. Open Project view
 
