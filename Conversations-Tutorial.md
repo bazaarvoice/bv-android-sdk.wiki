@@ -1,6 +1,6 @@
 In order to work with the Conversations SDK, please make sure you have met the minimum requirements defined on the [Home Page](Home).
 
-For this tutorial, we'll create a simple Single View based application using Android Studio 1.5.1
+For this tutorial, we'll create a simple application using Android Studio 1.5.1
 
 ## Contents
 
