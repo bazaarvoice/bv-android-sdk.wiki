@@ -1,6 +1,6 @@
 # Overview
 
-The BVSDK is comprised of a core SDK (Common) and 3 optional SDK modules that can be installed. 
+The BVSDK is comprised of 3 SDK modules that can be installed. 
 
 * **Product Recommendations (Recommendations)** - Provides access to Bazaarvoice product recommendations
 * **Targeted Advertising (Advertising)** - Provides access to highly targeted advertising, powered by DoubleClick for Publishers.
@@ -14,7 +14,7 @@ This page describes how you configure the Recommendations in your Android Studio
 ## Installation:
 
 ### App Gradle - Add dependencies
-Include Maven Central repository and add the required Common module. Add other modules as needed to app dependencies
+Include Maven Central repository and add BVSDK modules as needed to app dependencies
 ```gradle
 
 dependencies {
