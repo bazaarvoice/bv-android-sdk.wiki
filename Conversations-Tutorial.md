@@ -124,4 +124,4 @@ At this point you should have the BVSDK installed and initialized, so we can now
     ```
 3. Finally, run the application and check the console for a successful API call.
 
-    In order the get more familiar with the Conversations module APIs, you should become familiar with the `BazaarRequest` and `BazaarParams` classes and subclasses which are used to construct all the Conversations API calls. Review [Examples](BVSDK-Examples) `ads` package within the main app module.
+    In order the get more familiar with the Conversations module APIs, you should become familiar with the `BazaarRequest` and `BazaarParams` classes and subclasses which are used to construct all the Conversations API calls. Review [Examples](Examples) `ads` package within the main app module.
