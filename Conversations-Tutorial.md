@@ -103,6 +103,6 @@ At this point you should have the BVSDK installed and initialized, so we can now
     ```
 3. Finally, run the application and check the console for a successful API call.
 
-	[[/img/conv_tut_final_run.png]]
+	[[/imgs/conv_tut_bvapp.png]]
 
 	In order the get more familiar with the Conversations module APIs, you should become familiar with the `BazaarRequest` and `BazaarParams` classes and subclasses which are used to construct all the Conversations API calls. Review [Examples](BVSDK-Examples) in the `ads` package within the main app package `com.example.bazaarvoice.bv_android_sdk_3` of the project.
