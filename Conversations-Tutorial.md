@@ -12,15 +12,27 @@ For this tutorial, we'll create a simple application using Android Studio 1.5.1
 
 1. From the Android Studio welcome screen click **Start a new Android Studio project**
 
+	[[/imgs/conv_tut_create_proj.png]]
+
    Provide an **Application name** and then hit **Next** taking all the defaults until you are able to press **Finish**.
 
-## Initialize the BVSDK
+	[[/imgs/conv_tut_name_proj.png]]
 
-Now we are ready to set up our API and client ID and initialize the BVSDK.
+## App Gradle - Add dependencies
 
+1. Open Project view
 
-### App Gradle - Add dependencies
-1. Include Maven Central repository and add BVSDK modules as needed to app dependencies
+	[[/imgs/conv_tut_open_proj_view.png]]
+
+1. Filter on Android files - you may need to right click on toolbar and deselect **Show Views as Tabs** to get this perspective
+
+	[[/imgs/conv_tut_open_android_view.png]]
+
+1. Open app module's `build.gradle`
+
+	[[/imgs/conv_tut_app_gradle.png]]
+
+1. Include Maven Central repository and add Conversations module to app gradle dependencies
     ```gradle
 
     dependencies {
@@ -30,6 +42,14 @@ Now we are ready to set up our API and client ID and initialize the BVSDK.
         mavenCentral()
     }
     ```
+
+1. Android studio should show a suggestion toward the top of the editor asking you to **Sync Now**. Press the **Sync Now** button.
+
+	[[/imgs/conv_tut_gradle_sync.png]] 
+
+## Initialize the BVSDK
+
+    Now we are ready to set up our API and client ID and initialize the BVSDK.
 1. Create a new Java Class in your main app package by **right clicking the package** -> **New** -> **Java Class** and name it **BVApplication**. You will now make it a subclass of android.app.Application, override onCreate and initialize the SDK. The resulting code should look as follows although you will need to provide the client id, environment, Conversations key, and log level:
 
   >**TIP:** If you do not have a key yet and just want to get familiar with the SDK you can use a conversations key value of `kuy3zj9pr3n7i0wxajrzj04xo`, a clientId of `apitestcustomer`, and BazaarEnvironment.STAGING environment.
