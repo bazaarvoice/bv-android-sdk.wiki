@@ -4,13 +4,15 @@ Each module of the SDK contains one or more sample projects that provide a pre-c
 
 1. Make sure that you open the project using Android Studio.
 
-2. Create an emulator with API version 15 or greater. For full functionality the emulator should have Google Play Services installed. 
+1. You will need an emulator with API version 15 or greater. For full functionality the emulator should have Google Play Services installed. 
  
-5. Run the app.
+1. Provided are two build Flavors. One for internal testing and the other for production. These can be found at `/app/src/internal/` and `/app/src/production/` respectively. Within these Flavors you will find `BvUserComponentImpl` and `GoogleDFPComponentImpl`. The default configuration is for a test user, but you can edit these to include your API keys and other dependencies. These dependencies will be injected into the BVSDK and used to run the app.
+
+1. App is ready to be run.
 
 ## Sample Projects
 
-The examples are located in their respective package within /app/src/main/java/com/example/bazaarvoice/bv_android_sdk_3:
+The examples are located in their respective package within /app/src/main/java/com/example/bazaarvoice/bv_android_sdk:
 
 | Package | BV Module | Summary |
 | ------------ | ------------- | ---------------------------------------------------------- |
