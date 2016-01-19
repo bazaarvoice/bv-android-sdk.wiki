@@ -14,11 +14,22 @@ For this tutorial, we'll create a simple Single View based application using And
 
    Provide an **Application name** and then hit **Next** taking all the defaults until you are able to press **Finish**.
 
-
 ## Initialize the BVSDK
 
 Now we are ready to set up our API and client ID and initialize the BVSDK.
 
+
+### App Gradle - Add dependencies
+1. Include Maven Central repository and add BVSDK modules as needed to app dependencies
+    ```gradle
+
+    dependencies {
+        compile 'com.bazaarvoice.bvandroidsdk:conversations:3.0.0'
+    } 
+    repositories {
+        mavenCentral()
+    }
+    ```
 1. Create a new Java Class in your main app package by **right clicking the package** -> **New** -> **Java Class** and name it **BVApplication**. You will now make it a subclass of android.app.Application, override onCreate and initialize the SDK. The resulting code should look as follows although you will need to provide the client id, environment, Conversations key, and log level:
 
   >**TIP:** If you do not have a key yet and just want to get familiar with the SDK you can use a conversations key value of `kuy3zj9pr3n7i0wxajrzj04xo`, a clientId of `apitestcustomer`, and BazaarEnvironment.STAGING environment.
