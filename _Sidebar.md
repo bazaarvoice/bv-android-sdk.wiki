@@ -7,4 +7,5 @@
   * [Recommendations](./Recommendations) (BETA!)
 * [User Authentication](./User-Authentication)
 * [Examples](./Examples)
+* [Unit Tests](./Unit_Tests)
 * [Support](./Support)
