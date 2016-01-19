@@ -18,8 +18,7 @@ Include Maven Central repository and add the required Common module. Add other m
 ```gradle
 
 dependencies {
-    compile 'com.bazaarvoice.bvandroidsdk:common:3.0.0' //required
-    compile 'com.bazaarvoice.bvandroidsdk:recommendations:3.0.0' //other module
+    compile 'com.bazaarvoice.bvandroidsdk:recommendations:3.0.0' //desired module
 }
 repositories {
     mavenCentral()
