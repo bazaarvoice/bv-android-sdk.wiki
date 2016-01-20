@@ -53,8 +53,6 @@ For this tutorial, we'll create a simple application using Android Studio 1.5.1
     Now we are ready to set up our API and client ID and initialize the BVSDK.
 1. Create a new Java Class in your main app package by **right clicking the package** -> **New** -> **Java Class** and name it **BVApplication**. You will now make it a subclass of android.app.Application, override onCreate and initialize the SDK. The resulting code should look as follows although you will need to provide the client id, environment, Conversations key, and log level:
 
-  >**TIP:** If you do not have a key yet and just want to get familiar with the SDK you can use a conversations key value of `kuy3zj9pr3n7i0wxajrzj04xo`, a clientId of `apitestcustomer`, and BazaarEnvironment.STAGING environment.
-
     ```java
     package com.example.bazaarvoice.conversationstutorial;
 
@@ -76,8 +74,8 @@ For this tutorial, we'll create a simple application using Android Studio 1.5.1
             // Builder used to initialize the Bazaarvoice SDKs
             BVSDK bvsdk = new BVSDK.Builder(this)
                     .clientId(YOUR_CLIENT_ID)
-                    .shopperAdvertisingEnvironment(BazaarEnvironment.PRODUCTION)
-                    .apiKeyConversations(YOUR_CONVERSATIONS_KEY)
+                    .shopperAdvertisingEnvironment(BazaarEnvironment.STAGING)
+                    .apiKeyConversations(YOUR_STAGING_CONVERSATIONS_KEY)
                     .logLevel(BVLogLevel.INFO)
                     .build();
         }
