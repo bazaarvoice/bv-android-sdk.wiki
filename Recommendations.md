@@ -4,7 +4,7 @@
 
 This page describes how you configure the Recommendations in your Android Studio project so you can begin to use the funcionality of the Recommendations SDK module.
 
-**NOTE:** Make sure you have your API Key and Client ID before configuring the managers!
+**NOTE:** Make sure you have your Shopper Advertising API Key and Client ID before initializing the BVSDK!
 
 ## Configure the Recommendations Module:
 
@@ -42,7 +42,7 @@ This step is not required, however the end-user may receive trending product rec
 To set authenticated user call setUserWithAuthString on you Recommendations instance
 
 ```java
-BVSDK.getInstance().setUserAuthString(aa05cf391c8d4738efb4d05f7b2ad7ce7573657269643d4f6d6e694368616e6e656c50726f66696c65313226656d61696c3d6a61736f6e406a61736f6e2e636f6d);
+BVSDK.getInstance().setUserAuthString("USER_AUTH_STRING);
 ```
 
 #### Get Recommendations
@@ -51,7 +51,6 @@ At this point you should be able to fetch a shopper profile with product recomme
 
 Here's an example of utilizing the recommendations API:
 ```java
-//init BVRecommendations with Shopper Marketing API Key
 recs.getRecommendedProducts(20, new Recommendations.BVRecommendationsCallback() {
     @Override
     public void onSuccess(List<BVProduct> recommendedProducts) {
