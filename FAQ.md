@@ -4,6 +4,6 @@ Yes, the Android Advertising ID is used for both the Advertising and Recommendat
 
 ## How do I check out older versions of the SDK?
 
-Older versions of the SDK are tagged according to version number. You can list available versions with `git tag`
+Older versions of the BVSDK are tagged according to version number. You can list available versions with `git tag`
 
 Run `git checkout [tag]` to switch to a previous release.
