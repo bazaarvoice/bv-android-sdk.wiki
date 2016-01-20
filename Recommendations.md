@@ -64,4 +64,5 @@ recs.getRecommendedProducts(20, new Recommendations.BVRecommendationsCallback() 
 });
 ```
 
-Refer to Recommendations interface for getting recommendations based on a **categoryId** or **productId**. 
+Refer to `Recommendations.java` interface for getting recommendations based on a **categoryId** or **productId**.
+Refer to `RecommendationsFragment` for a demo implementation.
