@@ -6,4 +6,4 @@ If you were previously using version 2 of this SDK, it only supported the Conver
 
 ## Updating from BVSDK V1
 
-The SDK was updated to version 2 on **January, 2013**. If updating from version 1, see the included V2UpdateGuide for information on how to update a project using the old BV iOS SDK to version 2.
+The SDK was updated to version 2 on **January, 2013**. If updating from version 1, see the included V2UpdateGuide for information on how to update a project using the old BV Android SDK to version 2.
