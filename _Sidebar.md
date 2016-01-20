@@ -7,6 +7,7 @@
   * [Recommendations](./Recommendations) (BETA!)
 * [User Authentication](./User-Authentication)
 * [Examples](./Examples)
+* [Coding Convention](.Coding-Convention)
 * [Unit Tests](./Unit-Tests)
 * [FAQ](./FAQ)
 * [Support](./Support)
