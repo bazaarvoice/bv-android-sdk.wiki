@@ -4,8 +4,6 @@ The Advertising module allows use of Bazaarvoice's powerful shopper segment data
 
 ### App Gradle - Add dependencies
 
-Refer to [Installation](Installation) for full instructions.
-
 Include Maven Central repository and add Common and Advertising modules to dependencies
 ```gradle
 
@@ -17,6 +15,36 @@ repositories {
 }
 ```
   
+###Java - Extend Application
+Create a class that extends android.app.Application and initialize the SDK using its builder. Full list of build options are found in `BVSDK.java`
+
+```java
+public class BVApplication extends Application {
+
+    @Override
+    public void onCreate(){
+        super.onCreate();
+
+        // Builder used to initialize the Bazaarvoice SDKs
+        BVSDK bvsdk = new BVSDK.Builder(this)
+                .clientId(YOUR_CLIENT_ID) //Required
+                .bazaarEnvironment(BazaarEnvironment.PRODUCTION) //Either staging or production. Use corresponding API key
+                .apiKeyShopperAdvertising(YOUR_SHOPPER_ADVERTISING_API_KEY) //Required for Ads
+                .logLevel(BVLogLevel.INFO)
+                .build();
+    }
+}
+```
+
+###AndroidManifest - set the name of the class for the application entry and request internet permission
+```xml   
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:name=".BVApplication">
+    </application>
+```
+
 ### Instantiating the Ads SDK
 
 The Ads SDK must be instantiated with your valid Bazaarvoice Shopper Advertising API key which you provided when BVSDK was built. Below is an example of how to instantiate the Ads component:
