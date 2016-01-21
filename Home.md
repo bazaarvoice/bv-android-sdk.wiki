@@ -17,6 +17,6 @@ Welcome to the Bazaarvoice SDK (BVSDK)! The BVSDK provides a modular SDK archite
 * Bazaarvoice Platform API version 5.4 or older (for Conversations) 
 * Signed Data Usage Amendment, if not already in place  
 * API configured and enabled by Bazaarvoice  
-* API key to access client's staging and production data  
+* API keys to access staging and production data  
 * Android Studio   
 * Minimum Android API Version 15
