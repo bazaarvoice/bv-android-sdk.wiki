@@ -1,6 +1,4 @@
-# Overview
-
-The BVSDK is comprised of 3 SDK modules that can be installed. 
+### The BVSDK is comprised of 3 SDK modules that can be installed. 
 
 * **Product Recommendations (Recommendations)** - Provides access to Bazaarvoice's product recommendations.
 * **Targeted Advertising (Advertising)** - Provides access to highly targeted advertising, powered by DoubleClick for Publishers.
