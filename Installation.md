@@ -38,7 +38,7 @@ public class BVApplication extends Application {
         // Builder used to initialize the Bazaarvoice SDKs
         BVSDK bvsdk = new BVSDK.Builder(this)
                 .clientId(YOUR_CLIENT_ID)
-                .shopperAdvertisingEnvironment(BazaarEnvironment.PRODUCTION)
+                .bazaarEnvironment(BazaarEnvironment.PRODUCTION)
                 .apiKeyShopperAdvertising(YOUR_SHOPPER_ADVERTISING_API_KEY)
                 .apiKeyConversations(YOUR_CONVERSATIONS_KEY)
                 .logLevel(BVLogLevel.INFO)
