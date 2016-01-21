@@ -7,11 +7,11 @@ The BVSDK is comprised of 3 SDK modules that can be installed.
 * **Conversations (Conversations)** - Provides access to Bazaarvoice's Conversations platform, to consume and contribute ratings & reviews, questions & answers, photos, videos, user stories, etc.
 >**Product Recommendations is currently in BETA! If you would like to participate in the Beta Pilot Program, please contact [Mobile Development at Bazaarvoice](mailto:mobilecoreteam@bazaarvoice.com)**
 
-This page describes how you configure the Recommendations and Conversations in your Android Studio project.
+## Installation:
+
+This page describes how you configure the Recommendations and Conversations modules in your Android Studio project.
 
 **NOTE:** Make sure you have your API Keys and Client ID before configuring the components!
-
-## Installation:
 
 ### App Gradle - Add dependencies
 Include Maven Central repository and add BVSDK modules as needed to app dependencies
@@ -38,10 +38,10 @@ public class BVApplication extends Application {
 
         // Builder used to initialize the Bazaarvoice SDKs
         BVSDK bvsdk = new BVSDK.Builder(this)
-                .clientId(YOUR_CLIENT_ID)
-                .bazaarEnvironment(BazaarEnvironment.PRODUCTION)
-                .apiKeyShopperAdvertising(YOUR_SHOPPER_ADVERTISING_API_KEY) //needed for Recommendations/ Ads
-                .apiKeyConversations(YOUR_CONVERSATIONS_KEY) // needed for Conversations
+                .clientId(YOUR_CLIENT_ID) //Required
+                .bazaarEnvironment(BazaarEnvironment.PRODUCTION) //Either staging or production. Use corresponding API keys
+                .apiKeyShopperAdvertising(YOUR_SHOPPER_ADVERTISING_API_KEY) //Required for Recommendations & Ads
+                .apiKeyConversations(YOUR_CONVERSATIONS_KEY) //Required for Conversations
                 .logLevel(BVLogLevel.INFO)
                 .build();
     }
