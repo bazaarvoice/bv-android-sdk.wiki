@@ -44,14 +44,15 @@ For this tutorial, we'll create a simple application using Android Studio 1.5.1
     }
     ```
 
-1. Android studio should show a suggestion toward the top of the editor asking you to **Sync Now**. Press the **Sync Now** button.
+1. Android Studio should show a suggestion toward the top of the editor asking you to **Sync Now**. Press the **Sync Now** button.
 
 	[[/imgs/conv_tut_gradle_sync.png]] 
 
 ## Initialize the BVSDK
 
-    Now we are ready to set up our API and client ID and initialize the BVSDK.
-1. Create a new Java Class in your main app package by **right clicking the package** -> **New** -> **Java Class** and name it **BVApplication**. You will now make it a subclass of android.app.Application, override onCreate and initialize the SDK. The resulting code should look as follows although you will need to provide the client id, environment, Conversations key, and log level:
+We are now ready to set up our API and client ID and initialize the BVSDK.
+
+1. Create a new Java Class in your main app package by **right clicking the package** -> **New** -> **Java Class** and name it **BVApplication**. You will now make it a subclass of android.app.Application, override onCreate and initialize the SDK. The resulting code should look as follows although you will need to provide the clientId, bazaarEnvironment, Conversations API Key, and log level:
 
     ```java
     package com.example.bazaarvoice.conversationstutorial;
@@ -74,7 +75,7 @@ For this tutorial, we'll create a simple application using Android Studio 1.5.1
             // Builder used to initialize the Bazaarvoice SDKs
             BVSDK bvsdk = new BVSDK.Builder(this)
                     .clientId(YOUR_CLIENT_ID)
-                    .shopperAdvertisingEnvironment(BazaarEnvironment.STAGING)
+                    .bazaarEnvironment(BazaarEnvironment.STAGING)
                     .apiKeyConversations(YOUR_STAGING_CONVERSATIONS_KEY)
                     .logLevel(BVLogLevel.INFO)
                     .build();
