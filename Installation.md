@@ -2,14 +2,14 @@
 
 The BVSDK is comprised of 3 SDK modules that can be installed. 
 
-* **Product Recommendations (Recommendations)** - Provides access to Bazaarvoice product recommendations
+* **Product Recommendations (Recommendations)** - Provides access to Bazaarvoice's product recommendations.
 * **Targeted Advertising (Advertising)** - Provides access to highly targeted advertising, powered by DoubleClick for Publishers.
 * **Conversations (Conversations)** - Provides access to Bazaarvoice's Conversations platform, to consume and contribute ratings & reviews, questions & answers, photos, videos, user stories, etc.
 >**Product Recommendations is currently in BETA! If you would like to participate in the Beta Pilot Program, please contact [Mobile Development at Bazaarvoice](mailto:mobilecoreteam@bazaarvoice.com)**
 
-This page describes how you configure the Recommendations in your Android Studio project so you can begin to use the funcionality of the Recommendations SDK module.
+This page describes how you configure the Recommendations and Conversations in your Android Studio project.
 
-**NOTE:** Make sure you have your API Key and Client ID before configuring the components!
+**NOTE:** Make sure you have your API Keys and Client ID before configuring the components!
 
 ## Installation:
 
@@ -19,6 +19,7 @@ Include Maven Central repository and add BVSDK modules as needed to app dependen
 
 dependencies {
     compile 'com.bazaarvoice.bvandroidsdk:recommendations:3.0.0' //desired module
+    compile 'com.bazaarvoice.bvandroidsdk:conversations:3.0.0' //desired module
 }
 repositories {
     mavenCentral()
@@ -39,8 +40,8 @@ public class BVApplication extends Application {
         BVSDK bvsdk = new BVSDK.Builder(this)
                 .clientId(YOUR_CLIENT_ID)
                 .bazaarEnvironment(BazaarEnvironment.PRODUCTION)
-                .apiKeyShopperAdvertising(YOUR_SHOPPER_ADVERTISING_API_KEY)
-                .apiKeyConversations(YOUR_CONVERSATIONS_KEY)
+                .apiKeyShopperAdvertising(YOUR_SHOPPER_ADVERTISING_API_KEY) //needed for Recommendations/ Ads
+                .apiKeyConversations(YOUR_CONVERSATIONS_KEY) // needed for Conversations
                 .logLevel(BVLogLevel.INFO)
                 .build();
     }
