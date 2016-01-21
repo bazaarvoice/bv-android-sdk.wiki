@@ -1,5 +1,5 @@
 * [Home](./Home)
-* [Installation](./Installation)
+* [Module Overview](./Module-Overview)
 * [Module Configuration](./Module-Configuration)
   * [Advertising](./Advertising)
   * [Conversations](./Conversations)
