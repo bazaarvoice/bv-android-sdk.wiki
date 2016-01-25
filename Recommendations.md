@@ -54,13 +54,6 @@ public class BVApplication extends Application {
 
 ## Use the Recommendations API
 
-#### Create a Recommendations sdk instance
-
-```java
-//init Recommendations
-Recommendations recs = new BVRecommendations();
-```
-
 #### Set User Information
 
 Once a Recommendations instance has been created, you can also set an authenticated user for profile matching. Please refer to [User Authentication](User-Authentication) for steps on how to accomplish this.
@@ -77,8 +70,10 @@ BVSDK.getInstance().setUserAuthString("USER_AUTH_STRING);
 
 At this point you should be able to fetch a shopper profile with product recommendations.
 
-Here's an example of utilizing the recommendations API:
 ```java
+
+Recommendations recs = new BVRecommendations();
+
 recs.getRecommendedProducts(20, new Recommendations.BVRecommendationsCallback() {
     @Override
     public void onSuccess(List<BVProduct> recommendedProducts) {
@@ -93,4 +88,4 @@ recs.getRecommendedProducts(20, new Recommendations.BVRecommendationsCallback() 
 ```
 
 Refer to `Recommendations.java` interface for getting recommendations based on a **categoryId** or **productId**.
-Refer to `RecommendationsFragment` for a demo implementation.
+Refer to `RecommendationsFragment` in the `app` module for a demo implementation.
