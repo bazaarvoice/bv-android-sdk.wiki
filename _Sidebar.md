@@ -8,7 +8,6 @@
 * [User Authentication](./User-Authentication)
 * [Examples](./Examples)
 * [Coding Convention](./Coding-Convention)
-* [Unit Tests](./Unit-Tests)
 * [Migration Guide](./Migration-Guide)
 * [FAQ](./FAQ)
 * [Support](./Support)
