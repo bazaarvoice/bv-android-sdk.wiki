@@ -12,7 +12,7 @@ The provided module is ready to run after it has been configured. The app will p
    
     The other for release which will hit the BV production environment which you will need your production API Key and other production info.  You will configure `BvUserComponentImpl` which can be found at `/app/src/production/java/com/example/bazaarvoice/bv_android_sdk/di`.
 
-    When you run the app you can quickly switch between build variants so that the BVSDK uses either of the two configurations.
+    You'll be able to quickly switch between build variants (flavors) before you run the app to use either configuration.
 
 1. App module is ready to be run.
 
