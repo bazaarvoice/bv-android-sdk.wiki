@@ -37,7 +37,7 @@ For this tutorial, we'll create a simple application using Android Studio 1.5.1
     ```gradle
 
     dependencies {
-        compile 'com.bazaarvoice.bvandroidsdk:conversations:3.0.0'
+        compile 'com.bazaarvoice.bvandroidsdk:conversations:3.0.1'
     } 
     repositories {
         mavenCentral()
@@ -73,8 +73,7 @@ We are now ready to set up our API and client ID and initialize the BVSDK.
             super.onCreate();
 
             // Builder used to initialize the Bazaarvoice SDKs
-            BVSDK bvsdk = new BVSDK.Builder(this)
-                    .clientId(YOUR_CLIENT_ID)
+            BVSDK bvsdk = new BVSDK.Builder(this, YOUR_CLIENT_ID)
                     .bazaarEnvironment(BazaarEnvironment.STAGING)
                     .apiKeyConversations(YOUR_STAGING_CONVERSATIONS_KEY)
                     .logLevel(BVLogLevel.INFO)
