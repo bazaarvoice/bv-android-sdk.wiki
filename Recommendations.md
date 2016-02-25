@@ -32,8 +32,7 @@ public class BVApplication extends Application {
         super.onCreate();
 
         // Builder used to initialize the Bazaarvoice SDKs
-        BVSDK bvsdk = new BVSDK.Builder(this)
-                .clientId(YOUR_CLIENT_ID) //Required
+        BVSDK bvsdk = new BVSDK.Builder(this, YOUR_CLIENT_ID)
                 .bazaarEnvironment(BazaarEnvironment.PRODUCTION) //Either staging or production. Use corresponding API keys
                 .apiKeyShopperAdvertising(YOUR_SHOPPER_ADVERTISING_API_KEY) //Required for Recommendations
                 .logLevel(BVLogLevel.INFO)
