@@ -8,7 +8,7 @@ Include Maven Central repository and add Common and Advertising modules to depen
 ```gradle
 
 dependencies {
-    compile 'com.bazaarvoice.bvandroidsdk:advertising:3.0.0'
+    compile 'com.bazaarvoice.bvandroidsdk:advertising:3.0.1'
 }
 repositories {
     mavenCentral()
@@ -26,8 +26,7 @@ public class BVApplication extends Application {
         super.onCreate();
 
         // Builder used to initialize the Bazaarvoice SDKs
-        BVSDK bvsdk = new BVSDK.Builder(this)
-                .clientId(YOUR_CLIENT_ID) //Required
+        BVSDK bvsdk = new BVSDK.Builder(this, YOUR_CLIENT_ID)
                 .bazaarEnvironment(BazaarEnvironment.PRODUCTION) //Either staging or production. Use corresponding API key
                 .apiKeyShopperAdvertising(YOUR_SHOPPER_ADVERTISING_API_KEY) //Required for Ads
                 .logLevel(BVLogLevel.INFO)
