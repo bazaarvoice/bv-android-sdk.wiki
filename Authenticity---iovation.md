@@ -34,3 +34,6 @@ The demo app ConversationsFragment contains the necessary integration code comme
 
 That's it! Just run the app and view the `BazaarRequest` requests when tapping the "Review" button in the "Content Submission" part of the Conversations demo page.
 
+[[imgs/conv_tut_add_iovation_gradle.png]]
+
+[[imgs/conv_tut_uncomment_iovation_fp.png]]
