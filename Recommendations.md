@@ -136,14 +136,18 @@ Finally, in the code, associate the inflated BvView object with the BvProduct it
 ```java
 class MyAdapter extends ArrayAdapter<BVProduct> {
     private List<BVProduct> bvProducts;
-...
+
+    ...
+
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
         BVProduct currentBvProduct = getItem(position);
         BvView bvView = (BvView) convertView.findViewById(R.id.bvView);
         bvView.setBvProduct(currentBvProduct);
     }
-...
+    
+    ...
+
 }
 ```
 Refer to `BvRecommendations.java` methods for getting recommendations based on a **categoryId** or **productId**.
