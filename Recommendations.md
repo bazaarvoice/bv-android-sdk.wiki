@@ -112,6 +112,7 @@ In order to take this and provide Bazaarvoice with feedback you should wrap the 
 ```xml
 <com.bazaarvoice.bvandroidsdk.BvView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/bvView"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
     <LinearLayout
@@ -130,5 +131,20 @@ In order to take this and provide Bazaarvoice with feedback you should wrap the 
 </com.bazaarvoice.bvandroidsdk.BvView>
 ```
 
+Finally, in the code, associate the inflated BvView object with the BvProduct it correlates to. An example of when you would do this is in the ```getView``` method of an Adapter
+
+```java
+class MyAdapter extends ArrayAdapter<BVProduct> {
+    private List<BVProduct> bvProducts;
+...
+    @Override
+    public View getView(int position, View convertView, ViewGroup parent) {
+        BVProduct currentBvProduct = getItem(position);
+        BvView bvView = (BvView) convertView.findViewById(R.id.bvView);
+        bvView.setBvProduct(currentBvProduct);
+    }
+...
+}
+```
 Refer to `BvRecommendations.java` methods for getting recommendations based on a **categoryId** or **productId**.
 Refer to `RecommendationsFragment` in the `app` module for a demo implementation.
