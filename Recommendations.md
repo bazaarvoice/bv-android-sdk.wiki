@@ -85,5 +85,50 @@ recs.getRecommendedProducts(20, new Recommendations.BVRecommendationsCallback() 
 });
 ```
 
+#### Recommendations UI Containers
+
+In order to provide Bazaarvoice with feedback about user interaction with recommended products in order to provide future recommendations that can be influenced by shopper behavior. To do this you should use one of the provided views to wrap either a single recommended product view, or a group of recommended products views. 
+
+Suppose you had the following layout to display a single BVProduct after fetching it as described above,
+```xml
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="90dp">
+        <ImageView
+            android:id="@+id/image"
+            android:layout_width="90dp"
+            android:layout_height="90dp"/>
+        <TextView
+            android:id="@+id/text"
+            android:layout_width="match_parent"
+            android:layout_height="90dp" />
+</LinearLayout>
+```
+
+In order to take this and provide Bazaarvoice with feedback you should wrap the LinearLayout with the provided BvView,
+
+```xml
+<com.bazaarvoice.bvandroidsdk.BvView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="90dp">
+            <ImageView
+                android:id="@+id/image"
+                android:layout_width="90dp"
+                android:layout_height="90dp"/>
+            <TextView
+                android:id="@+id/text"
+                android:layout_width="match_parent"
+                android:layout_height="90dp" />
+    </LinearLayout>
+</com.bazaarvoice.bvandroidsdk.BvView>
+```
+
 Refer to `BvRecommendations.java` methods for getting recommendations based on a **categoryId** or **productId**.
 Refer to `RecommendationsFragment` in the `app` module for a demo implementation.
