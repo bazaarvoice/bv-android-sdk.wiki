@@ -8,7 +8,7 @@ Include Maven Central repository and add Common and Advertising modules to depen
 ```gradle
 
 dependencies {
-    compile 'com.bazaarvoice.bvandroidsdk:conversations:3.0.1'
+    compile 'com.bazaarvoice.bvandroidsdk:conversations:3.2.0'
 }
 repositories {
     mavenCentral()
