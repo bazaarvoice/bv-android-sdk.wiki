@@ -87,6 +87,9 @@ recs.getRecommendedProducts(20, new Recommendations.BVRecommendationsCallback() 
 });
 ```
 
+Refer to `BvRecommendations.java` methods for getting recommendations based on a **categoryId** or **productId**.
+Refer to `RecommendationsFragment` in the `app` module for a demo implementation.
+
 #### Recommendations UI Containers
 
 In order to provide Bazaarvoice with feedback about user interaction that can help produce easier Return On Investment reports, and more accurate future recommendations, you should use one of the provided views to wrap either a single recommended product view, or a group of recommended products views. 
@@ -178,5 +181,3 @@ In order to take this and provide Bazaarvoice with feedback you should swap the 
 
 If you wanted to use other ViewGroups in place of a ListView the three other options in the SDK are RecommendationsGridView, RecommendationsRecyclerView, and RecommendationsContainerView. If you wish to use a different ViewGroup than ListView, GridView, or RecyclerView (such as a LinearLayout) to display RecommendationView objects, than you can simply wrap that with a RecommendationsContainerView.
 
-Refer to `BvRecommendations.java` methods for getting recommendations based on a **categoryId** or **productId**.
-Refer to `RecommendationsFragment` in the `app` module for a demo implementation.
