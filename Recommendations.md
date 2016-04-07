@@ -89,7 +89,7 @@ recs.getRecommendedProducts(20, new Recommendations.BVRecommendationsCallback() 
 
 #### Recommendations UI Containers
 
-In order to provide Bazaarvoice with feedback about user interaction that can help produce more accurate future recommendations, you should use one of the provided views to wrap either a single recommended product view, or a group of recommended products views. 
+In order to provide Bazaarvoice with feedback about user interaction that can help produce easier Return On Investment reports, and more accurate future recommendations, you should use one of the provided views to wrap either a single recommended product view, or a group of recommended products views. 
 
 ##### Wrap a single recommended product view
 
