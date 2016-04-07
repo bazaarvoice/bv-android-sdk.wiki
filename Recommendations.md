@@ -162,7 +162,7 @@ Suppose you had the following layout to display a group of BVProducts after fetc
 ```xml
 <android.support.v7.widget.RecyclerView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/recommendationProdListView"
+    android:id="@+id/recommendationProdRecyclerView"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"/>
 ```
