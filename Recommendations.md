@@ -160,15 +160,28 @@ class MyAdapter extends ArrayAdapter<BVProduct> {
 Suppose you had the following layout to display a group of BVProducts after fetching them as described above,
 
 ```xml
-<ListView
+<android.support.v7.widget.RecyclerView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/recommendationProdListView"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"/>
 ```
 
-In order to take this and provide Bazaarvoice with feedback you should swap the ListView with the provided BvListView,
+In order to take this and provide Bazaarvoice with feedback you should swap the RecyclerView with the provided RecommendationsRecyclerView,
 
+```xml
+<com.bazaarvoice.bvandroidsdk.RecommendationsRecyclerView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/recommendationProdRecyclerView"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"/>
+```
+
+#### Extra options to wrap a group of recommended product views
+
+If you wanted to use other ViewGroups in place of a RecyclerView the three other options in the SDK are...
+
+RecommendationsListView
 ```xml
 <com.bazaarvoice.bvandroidsdk.RecommendationsListView
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -177,24 +190,11 @@ In order to take this and provide Bazaarvoice with feedback you should swap the 
     android:layout_height="wrap_content"/>
 ```
 
-#### Extra options to wrap a group of recommended product views
-
-If you wanted to use other ViewGroups in place of a ListView the three other options in the SDK are...
-
 RecommendationsGridView
 ```xml
 <com.bazaarvoice.bvandroidsdk.RecommendationsGridView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/recommendationProdGridView"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"/>
-```
-
-RecommendationsRecyclerView
-```xml
-<com.bazaarvoice.bvandroidsdk.RecommendationsRecyclerView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/recommendationProdRecyclerView"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"/>
 ```
