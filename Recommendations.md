@@ -177,7 +177,7 @@ In order to take this and provide Bazaarvoice with feedback you should swap the 
     android:layout_height="wrap_content"/>
 ```
 
-#### Extra options to wrap a group of recommended product views
+##### Extra options to wrap a group of recommended product views
 
 If you wanted to use other ViewGroups in place of a RecyclerView the three other options in the SDK are...
 
