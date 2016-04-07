@@ -135,7 +135,7 @@ In order to take this and provide Bazaarvoice with feedback you should wrap the 
                 android:layout_width="match_parent"
                 android:layout_height="90dp" />
     </LinearLayout>
-</com.bazaarvoice.bvandroidsdk.BvView>
+</com.bazaarvoice.bvandroidsdk.RecommendationView>
 ```
 
 Finally, in the code, associate the inflated RecommendationView object with the BVProduct it correlates to. An example of when you would do this is in the ```getView``` method of an Adapter
@@ -179,5 +179,78 @@ In order to take this and provide Bazaarvoice with feedback you should swap the 
 
 #### Extra options to wrap a group of recommended product views
 
-If you wanted to use other ViewGroups in place of a ListView the three other options in the SDK are RecommendationsGridView, RecommendationsRecyclerView, and RecommendationsContainerView. If you wish to use a different ViewGroup than ListView, GridView, or RecyclerView (such as a LinearLayout) to display RecommendationView objects, than you can simply wrap that with a RecommendationsContainerView.
+If you wanted to use other ViewGroups in place of a ListView the three other options in the SDK are...
+
+RecommendationsGridView
+```xml
+<com.bazaarvoice.bvandroidsdk.RecommendationsGridView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/recommendationProdGridView"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"/>
+```
+
+RecommendationsRecyclerView
+```xml
+<com.bazaarvoice.bvandroidsdk.RecommendationsRecyclerView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/recommendationProdRecyclerView"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"/>
+```
+
+RecommendationsContainerView - If you wish to use a different ViewGroup than ListView, GridView, or RecyclerView (such as a LinearLayout) to display RecommendationView objects, than you can simply wrap that with a RecommendationsContainerView.
+```xml
+<com.bazaarvoice.bvandroidsdk.RecommendationsContainerView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/recommendationProdContainerView"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.bazaarvoice.bvandroidsdk.RecommendationView
+            android:id="@+id/recommendationView1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="90dp">
+                    <ImageView
+                        android:id="@+id/image"
+                        android:layout_width="90dp"
+                        android:layout_height="90dp"/>
+                    <TextView
+                        android:id="@+id/text"
+                        android:layout_width="match_parent"
+                        android:layout_height="90dp" />
+            </LinearLayout>
+        </com.bazaarvoice.bvandroidsdk.RecommendationView>
+
+        <com.bazaarvoice.bvandroidsdk.RecommendationView
+            android:id="@+id/recommendationView2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="90dp">
+                    <ImageView
+                        android:id="@+id/image"
+                        android:layout_width="90dp"
+                        android:layout_height="90dp"/>
+                    <TextView
+                        android:id="@+id/text"
+                        android:layout_width="match_parent"
+                        android:layout_height="90dp" />
+            </LinearLayout>
+        </com.bazaarvoice.bvandroidsdk.RecommendationView>
+        
+    </LinearLayout>
+    
+</com.bazaarvoice.bvandroidsdk.RecommendationsContainerView>
+```
 
