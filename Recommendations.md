@@ -174,17 +174,5 @@ In order to take this and provide Bazaarvoice with feedback you should swap the 
     android:layout_height="wrap_content"/>
 ```
 
-Finally, in the code, associate the inflated BvListView object with the BvProducts it will contain. 
-
-```java
-class MyActivity extends Activity {
-    @Override
-    public void onCreate(...) {
-        BvListView bvListView = (BvListView) findViewById(R.id.bvProdListView);
-        bvListView.setRecommendations(recommendations);
-    }
-}
-```
-
 Refer to `BvRecommendations.java` methods for getting recommendations based on a **categoryId** or **productId**.
 Refer to `RecommendationsFragment` in the `app` module for a demo implementation.
