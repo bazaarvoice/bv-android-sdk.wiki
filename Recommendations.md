@@ -114,9 +114,9 @@ Suppose you had the following layout to display a single BVProduct after fetchin
 In order to take this and provide Bazaarvoice with feedback you should wrap the LinearLayout with the provided BvView,
 
 ```xml
-<com.bazaarvoice.bvandroidsdk.BvView
+<com.bazaarvoice.bvandroidsdk.RecommendationView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/bvView"
+    android:id="@+id/recommendationView"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
     <LinearLayout
@@ -135,7 +135,7 @@ In order to take this and provide Bazaarvoice with feedback you should wrap the 
 </com.bazaarvoice.bvandroidsdk.BvView>
 ```
 
-Finally, in the code, associate the inflated BvView object with the BvProduct it correlates to. An example of when you would do this is in the ```getView``` method of an Adapter
+Finally, in the code, associate the inflated RecommendationView object with the BVProduct it correlates to. An example of when you would do this is in the ```getView``` method of an Adapter
 
 ```java
 class MyAdapter extends ArrayAdapter<BVProduct> {
@@ -145,8 +145,8 @@ class MyAdapter extends ArrayAdapter<BVProduct> {
     public View getView(int position, View convertView, ViewGroup parent) {
         ...
         BVProduct currentBvProduct = getItem(position);
-        BvView bvView = (BvView) convertView.findViewById(R.id.bvView);
-        bvView.setBvProduct(currentBvProduct);
+        RecommendationView recommendationView = (RecommendationView) convertView.findViewById(R.id.recommendationView);
+        recommendationView.setBvProduct(currentBvProduct);
         ...
     }
 }
@@ -159,7 +159,7 @@ Suppose you had the following layout to display a group of BVProducts after fetc
 ```xml
 <ListView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/bvProdListView"
+    android:id="@+id/recommendationProdListView"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"/>
 ```
@@ -167,9 +167,9 @@ Suppose you had the following layout to display a group of BVProducts after fetc
 In order to take this and provide Bazaarvoice with feedback you should swap the ListView with the provided BvListView,
 
 ```xml
-<com.bazaarvoice.bvandroidsdk.BvListView
+<com.bazaarvoice.bvandroidsdk.RecommendationsListView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/bvProdListView"
+    android:id="@+id/recommendationProdListView"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"/>
 ```
