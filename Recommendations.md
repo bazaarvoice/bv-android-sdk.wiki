@@ -174,5 +174,9 @@ In order to take this and provide Bazaarvoice with feedback you should swap the 
     android:layout_height="wrap_content"/>
 ```
 
+#### Extra options to wrap a group of recommended product views
+
+If you wanted to use other ViewGroups in place of a ListView the three other options in the SDK are RecommendationsGridView, RecommendationsRecyclerView, and RecommendationsContainerView. If you wish to use a different ViewGroup than ListView, GridView, or RecyclerView (such as a LinearLayout) to display RecommendationView objects, than you can simply wrap that with a RecommendationsContainerView.
+
 Refer to `BvRecommendations.java` methods for getting recommendations based on a **categoryId** or **productId**.
 Refer to `RecommendationsFragment` in the `app` module for a demo implementation.
