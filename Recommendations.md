@@ -6,7 +6,7 @@ This page describes how you configure the Recommendations in your Android Studio
 
 **NOTE:** Make sure you have your Shopper Advertising API Key and Client ID before initializing the BVSDK!
 
-## Configure the Recommendations Module:
+## Install the SDK
 
 ### App Gradle - Add dependencies
 
@@ -21,7 +21,9 @@ repositories {
 }
 ```
 
-###Java - Extend Application
+## Configure the Recommendations Module:
+
+### Extend Application
 Create a class that extends android.app.Application and initialize the SDK using its builder. Full list of build options are found in `BVSDK.java`
 
 ```java
