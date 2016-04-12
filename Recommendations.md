@@ -96,7 +96,7 @@ In order to provide Bazaarvoice with feedback about user interaction that can he
 
 ##### Wrap a single recommended product view
 
-Suppose you had the following layout to display a single `BVProduct` after fetching it as described above,
+Suppose you had the following layout to display a single `BVProduct` after fetching it as described above:
 ```xml
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -114,7 +114,7 @@ Suppose you had the following layout to display a single `BVProduct` after fetch
 </LinearLayout>
 ```
 
-In order to take this and provide Bazaarvoice with feedback you should wrap the `LinearLayout` with the provided BvView,
+In order to take this and provide Bazaarvoice with feedback you should wrap the `LinearLayout` with the provided BvView:
 
 ```xml
 <com.bazaarvoice.bvandroidsdk.RecommendationView
