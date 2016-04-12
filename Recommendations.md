@@ -72,17 +72,17 @@ At this point you should be able to fetch a shopper profile with product recomme
 
 ```java
 
-Recommendations recs = new BVRecommendations();
+BVRecommendations recs = new BVRecommendations();
 
-recs.getRecommendedProducts(20, new Recommendations.BVRecommendationsCallback() {
+recs.getRecommendedProducts(20, new BVRecommendations.BVRecommendationsCallback() {
     @Override
     public void onSuccess(List<BVProduct> recommendedProducts) {
-
+       Log.d("Demo", recommendedProducts.toString());
     }
 
     @Override
     public void onFailure(Throwable throwable) {
-
+       Log.d("Demo", throwable.getMessage());
     }
 });
 ```
@@ -253,4 +253,3 @@ RecommendationsContainerView - If you wish to use a different ViewGroup than Lis
     
 </com.bazaarvoice.bvandroidsdk.RecommendationsContainerView>
 ```
-
