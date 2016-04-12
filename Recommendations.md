@@ -114,7 +114,7 @@ Suppose you had the following layout to display a single BVProduct after fetchin
 </LinearLayout>
 ```
 
-In order to take this and provide Bazaarvoice with feedback you should wrap the LinearLayout with the provided BvView,
+In order to take this and provide Bazaarvoice with feedback you should wrap the `LinearLayout` with the provided BvView,
 
 ```xml
 <com.bazaarvoice.bvandroidsdk.RecommendationView
@@ -157,7 +157,7 @@ class MyAdapter extends ArrayAdapter<BVProduct> {
 
 ##### Wrap a group of recommended product views
 
-Suppose you had the following layout to display a group of BVProducts after fetching them as described above,
+Suppose you had the following layout to display a group of `BVProduct`s after fetching them as described above,
 
 ```xml
 <android.support.v7.widget.RecyclerView
@@ -167,7 +167,7 @@ Suppose you had the following layout to display a group of BVProducts after fetc
     android:layout_height="wrap_content"/>
 ```
 
-In order to take this and provide Bazaarvoice with feedback you should swap the RecyclerView with the provided RecommendationsRecyclerView,
+In order to take this and provide Bazaarvoice with feedback you should swap the `RecyclerView` with the provided `RecommendationsRecyclerView`,
 
 ```xml
 <com.bazaarvoice.bvandroidsdk.RecommendationsRecyclerView
@@ -179,7 +179,7 @@ In order to take this and provide Bazaarvoice with feedback you should swap the 
 
 ##### Extra options to wrap a group of recommended product views
 
-If you wanted to use other ViewGroups in place of a RecyclerView the three other options in the SDK are...
+If you wanted to use other ViewGroups in place of a `RecyclerView` the three other options in the SDK are...
 
 RecommendationsListView
 ```xml
