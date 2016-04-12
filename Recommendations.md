@@ -114,7 +114,7 @@ Suppose you had the following layout to display a single `BVProduct` after fetch
 </LinearLayout>
 ```
 
-In order to take this and provide Bazaarvoice with feedback you should wrap the `LinearLayout` with the provided BvView:
+In order to take this and provide Bazaarvoice with feedback you should wrap the `LinearLayout` with the provided RecommendationView:
 
 ```xml
 <com.bazaarvoice.bvandroidsdk.RecommendationView
