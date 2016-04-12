@@ -24,7 +24,7 @@ repositories {
 ## Configure the Recommendations Module:
 
 ### Extend Application
-Create a class that extends android.app.Application and initialize the SDK using its builder. Full list of build options are found in `BVSDK.java`
+Create a class that extends `android.app.Application` and initialize the SDK using its builder. Full list of build options are found in `BVSDK.java`
 
 ```java
 public class BVApplication extends Application {
@@ -58,9 +58,9 @@ public class BVApplication extends Application {
 
 Once a Recommendations instance has been created, you can also set an authenticated user for profile matching. Please refer to [User Authentication](User-Authentication) for steps on how to accomplish this.
 
-This step is not required, however the end-user may receive trending product recommendations over personalized recommendations.
+This step is not required, however, the end-user will receive trending product recommendations over personalized recommendations.
 
-To set authenticated user call setUserWithAuthString on you Recommendations instance
+To set authenticated user call setUserWithAuthString on your Recommendations instance:
 
 ```java
 BVSDK.getInstance().setUserAuthString("USER_AUTH_STRING);
