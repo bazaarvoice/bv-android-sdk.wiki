@@ -5,6 +5,7 @@
     * [Conversations Tutorial](./Conversations-Tutorial)
     * [Conversations iovation](./Authenticity---iovation)
   * [Recommendations](./Recommendations) (BETA!)
+  * [Curations](./Curations)
 * [User Authentication](./User-Authentication)
 * [Examples](./Examples)
 * [Coding Convention](./Coding-Convention)
