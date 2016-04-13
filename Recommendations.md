@@ -2,7 +2,7 @@
 
 >**Product Recommendations is currently in BETA! If you would like to participate in the Beta Pilot Program, please contact [Mobile Development at Bazaarvoice](mailto:mobilecoreteam@bazaarvoice.com)**
 
-This page describes how you configure the Recommendations in your Android Studio project so you can begin to use the funcionality of the Recommendations SDK module.
+This page describes how you configure the Recommendations module in your Android Studio project so you can begin to use the functionality of the Recommendations SDK module.
 
 **NOTE:** Make sure you have your Shopper Advertising API Key and Client ID before initializing the BVSDK!
 
