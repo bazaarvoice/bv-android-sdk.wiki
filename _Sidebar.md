@@ -6,6 +6,8 @@
     * [Conversations iovation](./Authenticity---iovation)
   * [Recommendations](./Recommendations) (BETA!)
   * [Curations](./Curations)
+    * [Curations Display](/Curations-Display)
+    * [Curations Post Content](Curations-Post)
 * [User Authentication](./User-Authentication)
 * [BV Pixel](./BVPixel)
 * [Examples](./Examples)
