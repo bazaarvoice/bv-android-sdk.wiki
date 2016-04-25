@@ -7,7 +7,7 @@
   * [Recommendations](./Recommendations) (BETA!)
   * [Curations](./Curations)
     * [Curations Display](/Curations-Display)
-      * [Example Application](/Curations-Display-Example)
+      * [Example Application](/Example-Application)
     * [Curations Post Content](Curations-Post)
 * [User Authentication](./User-Authentication)
 * [BV Pixel](./BVPixel)
