@@ -58,6 +58,6 @@ public class BVApplication extends Application {
 
 Once you have installed and configures the Curations Module you can visit 
 
-[Curations Display](./Curations-Display) to learn how to get and display Curations Content which also has an [Example Application](./Example-Application) that can be used as a quick start guide. 
+* [Curations Display](./Curations-Display) to learn how to get and display Curations Content which also has an [Example Application](./Example-Application) that can be used as a quick start guide. 
 
-[Curations Post](./Curations-Post) to learn how to post content to Curations.
+* [Curations Post](./Curations-Post) to learn how to post content to Curations.
