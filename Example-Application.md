@@ -7,7 +7,7 @@ TODO: finishedproduct.jpg
 
 ###Getting Curations Feed
 1. Let's start by adding a `CurationsRecyclerView` to our MainActivity layout xml. Using the provided `CurationsRecyclerView` will allow for automatic analytic events to be sent. 
-```xml
+    ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -23,9 +23,9 @@ TODO: finishedproduct.jpg
         android:layout_alignParentLeft="true"
         android:layout_alignParentStart="true"
         android:layout_marginTop="8dp"/>
-```
-2. In MainActivity let's use the `CurationsRecyclerView` to get the Curations feed. We will create a simple request to get up to 20 `CurationsFeedItem` from all groups that contain photos and create empty success/failure callback methods.
-```java
+    ```
+1. In MainActivity let's use the `CurationsRecyclerView` to get the Curations feed. We will create a simple request to get up to 20 `CurationsFeedItem` from all groups that contain photos and create empty success/failure callback methods.
+    ```java
 
 public class MainActivity extends AppCompatActivity implements CurationsFeedCallback {
 
@@ -61,13 +61,13 @@ public class MainActivity extends AppCompatActivity implements CurationsFeedCall
     public void onFailure(Throwable throwable) {
 
     }
-```
+    ```
 
 ###Creating DemoAdapter and Display Curations Content
 Next we will create the RecyclerView.Adapter and View that will display the Curations content.
 
 1. First, create a new java file and let's name it DemoAdapter. We'll have it extend RecyclerView.Adapter, stub out the required methods, and add a property with setter to hold the List of `CurationFeedItem` and update the UI when set.
-```java
+    ```java
 package com.example.bazaarvoice.curationsexample;
 
 import android.support.v7.widget.RecyclerView;
@@ -97,10 +97,10 @@ import android.view.ViewGroup;
           notifyDataSetChanged();
       }
 }
-```
-2. Next, let's create a new XML layout file called demo_curations_row for the view that will display a single photo from a `CurationsFeedItem`. You'll notice that the top level element is a `CurationsView`. This works with the `CurationsRecyclerView` to automatically provide analytic events. 
+    ```
+1. Next, let's create a new XML layout file called demo_curations_row for the view that will display a single photo from a `CurationsFeedItem`. You'll notice that the top level element is a `CurationsView`. This works with the `CurationsRecyclerView` to automatically provide analytic events. 
 
-```xml
+    ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <com.bazaarvoice.bvandroidsdk.CurationsView
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -122,10 +122,10 @@ import android.view.ViewGroup;
             android:layout_centerHorizontal="true" />
     </RelativeLayout>
 </com.bazaarvoice.bvandroidsdk.CurationsView>
-```
-3. Back in your DemoAdapter lets define a RecyclerView.ViewHolder subclass and call it DemoViewHolder. This class will be used to implement RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType).
+    ```
+1. Back in your DemoAdapter lets define a RecyclerView.ViewHolder subclass and call it DemoViewHolder. This class will be used to implement RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType).
 
-```java 
+    ```java 
 
 class DemoAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
@@ -139,26 +139,29 @@ class DemoAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 row = (ViewGroup) itemView;
                 curationsImageView = (ImageView) itemView.findViewById(R.id.demoCurationsRowImageView);
             }
-```
+    ```
 
-4. Next, we will use our newly created view in our DemoAdapter to display curations photos. Back in your Demo adapter class lets implement the stubbed methods. We will simply inflate a View using demo_curations_row.xml and return a new DemoViewHolder instantiated using the inflated View
-```java
+1. Next, we will use our newly created view in our DemoAdapter to display curations photos. Back in your Demo adapter class lets implement the stubbed methods. We will simply inflate a View using demo_curations_row.xml and return a new DemoViewHolder instantiated using the inflated View
+    ```java
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
 
         View rawRecRow = LayoutInflater.from(parent.getContext()).inflate(R.layout.demo_curations_row, parent, false);
         return new DemoViewHolder(rawRecRow);
     }
-``` 
+    ``` 
 
-5. Let's populate the row with the image from the corresponding CurationFeedItem. We will use Picasso to asynchronously load and cache image from a remote URL.
+1. Let's populate the row with the image from the corresponding CurationFeedItem. We will use Picasso to asynchronously load and cache image from a remote URL. *Don't* forget to set the call CurationsView.setCurationsFeedItem. This is required to capture property analytics
 
-```java
+    ```java
     @Override
     public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
-        CurationsFeedItem feedItem = feedItems.get(position);
+  CurationsFeedItem feedItem = feedItems.get(position);
 
         DemoViewHolder viewHolder = (DemoViewHolder) holder;
+
+        CurationsView view = (CurationsView) viewHolder.row;
+        view.setCurationsFeedItem(feedItem); //Must set for proper analytics
 
         CurationsPhoto firstPhoto = feedItem.getPhotos().get(0);
 
@@ -169,9 +172,9 @@ class DemoAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 .load(firstPhotoUrl)
                 .into(viewHolder.curationsImageView);
     }
-```
+    ```
 
-6. Lastly, we return the size of our feedItems List in getItemCount() to let RecyclerView how many rows to display
+1. Lastly, we return the size of our feedItems List in getItemCount() to let RecyclerView how many rows to display
 
 ```java
     @Override
@@ -220,3 +223,4 @@ public class MainActivity extends AppCompatActivity {
     }
 }
 ```
+###Run your app and you should have a horizontal carousel loading Curations photos for your Client ID
