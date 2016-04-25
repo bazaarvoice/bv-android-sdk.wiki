@@ -24,7 +24,7 @@ TODO: finishedproduct.jpg
         android:layout_alignParentStart="true"
         android:layout_marginTop="8dp"/>
 ```
-1. In MainActivity let's use the `CurationsRecyclerView` to get the Curations feed. We will create a simple request to get up to 20 `CurationsFeedItem` from all groups that contain photos and create empty success/failure callback methods.
+2. In MainActivity let's use the `CurationsRecyclerView` to get the Curations feed. We will create a simple request to get up to 20 `CurationsFeedItem` from all groups that contain photos and create empty success/failure callback methods.
 ```java
 
 public class MainActivity extends AppCompatActivity implements CurationsFeedCallback {
@@ -98,7 +98,7 @@ import android.view.ViewGroup;
       }
 }
 ```
-1. Next, let's create a new XML layout file called demo_curations_row for the view that will display a single photo from a `CurationsFeedItem`. You'll notice that the top level element is a `CurationsView`. This works with the `CurationsRecyclerView` to automatically provide analytic events. 
+2. Next, let's create a new XML layout file called demo_curations_row for the view that will display a single photo from a `CurationsFeedItem`. You'll notice that the top level element is a `CurationsView`. This works with the `CurationsRecyclerView` to automatically provide analytic events. 
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -123,7 +123,7 @@ import android.view.ViewGroup;
     </RelativeLayout>
 </com.bazaarvoice.bvandroidsdk.CurationsView>
 ```
-1. Back in your DemoAdapter lets define a RecyclerView.ViewHolder subclass and call it DemoViewHolder. This class will be used to implement RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType).
+3. Back in your DemoAdapter lets define a RecyclerView.ViewHolder subclass and call it DemoViewHolder. This class will be used to implement RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType).
 
 ```java 
 
@@ -141,7 +141,7 @@ class DemoAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             }
 ```
 
-1. Next, we will use our newly created view in our DemoAdapter to display curations photos. Back in your Demo adapter class lets implement the stubbed methods. We will simply inflate a View using demo_curations_row.xml and return a new DemoViewHolder instantiated using the inflated View
+4. Next, we will use our newly created view in our DemoAdapter to display curations photos. Back in your Demo adapter class lets implement the stubbed methods. We will simply inflate a View using demo_curations_row.xml and return a new DemoViewHolder instantiated using the inflated View
 ```java
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
@@ -151,7 +151,7 @@ class DemoAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     }
 ``` 
 
-1. Let's populate the row with the image from the corresponding CurationFeedItem. We will use Picasso to asynchronously load and cache image from a remote URL.
+5. Let's populate the row with the image from the corresponding CurationFeedItem. We will use Picasso to asynchronously load and cache image from a remote URL.
 
 ```java
     @Override
@@ -171,7 +171,7 @@ class DemoAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     }
 ```
 
-1. Lastly, we return the size of our feedItems List in getItemCount() to let RecyclerView how many rows to display
+6. Lastly, we return the size of our feedItems List in getItemCount() to let RecyclerView how many rows to display
 
 ```java
     @Override
