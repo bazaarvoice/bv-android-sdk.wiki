@@ -4,7 +4,7 @@ Before you begin make sure you have visited [Curations Home](./Curations) to lea
 
 >**This page assumes you have a new application with a launch Activity Called MainActivity.**
 
-Let's take a look at MainActivity's XML layout. You'll notice it has a CurationsRecyclerView with id "curations_demo_list". You can learn more about [Curations UI Containers](./Curations-UI-Containers) below.
+Let's take a look at MainActivity's XML layout. You'll notice it has a CurationsRecyclerView with id "curations_demo_list". You can learn more about [Curations UI Containers](#curations-ui-containers) below.
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
