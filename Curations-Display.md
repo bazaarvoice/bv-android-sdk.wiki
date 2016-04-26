@@ -65,6 +65,10 @@ public class MainActivity extends AppCompatActivity implements CurationsFeedCall
     }
 ```
 
+Refer to our [Example Application](./Example-Application) for a step-by-step tutorial on getting and displaying a Curations feed along with using Curations UI Containers for analytic events.
+
+Refer to [Examples](./Examples) for a working app demonstrating getting and displaying a Curations feed along with using Curations UI Containers for analytic events.
+
 #### Curations UI Containers
 
 In order to provide Bazaarvoice with feedback about user interaction that can help produce easier Return On Investment reports, you should use one of the provided views to wrap either a single CurationsFeedItem view, or a group of CurationsFeedItem views. 
