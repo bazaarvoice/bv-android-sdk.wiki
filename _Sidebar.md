@@ -8,7 +8,7 @@
   * [Curations](./Curations)
     * [Curations Display](./Curations-Display)
       * [Example Application](./Example-Application)
-    * [Curations Post](Curations-Post)
+    * [Curations Custom Post](Curations-Custom-Post)
 * [User Authentication](./User-Authentication)
 * [BV Pixel](./BVPixel)
 * [Examples](./Examples)
