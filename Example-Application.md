@@ -3,7 +3,7 @@
 
 This tutorial will take a step-by-step approach to leverage the Curations Module to create a horizontal scrolling RecyclerView that displays Curations content. We will also using the Curations module to easily capture user interactions and other analytic events from the RecyclerView. 
 
-TODO: finishedproduct.jpg 
+[[/imgs/curations_tut_final.png]]
 
 ###Getting Curations Feed
 1. Let's start by adding a `CurationsRecyclerView` to our MainActivity layout xml. Using the provided `CurationsRecyclerView` will allow for automatic analytic events to be sent. 
@@ -75,7 +75,7 @@ Next we will create the RecyclerView.Adapter and View that will display the Cura
 
 1. First, create a new java file and let's name it DemoAdapter. 
     
-    TODO: CreateFile.jpg
+    [[/imgs/curations_tut_create_adapter.png]]
     We'll have it extend RecyclerView.Adapter, stub out the required methods, and add a property with setter to hold the List of `CurationFeedItem` and update the UI when set.
     ```java
 package com.example.bazaarvoice.curationsexample;
@@ -110,7 +110,7 @@ import android.view.ViewGroup;
     ```
 1. Next, let's create a new XML layout file called `demo_curations_row.xml` for the view that will display a single photo from a `CurationsFeedItem`. 
 
-    TODO: CreateXML.jpg    
+    [[/imgs/curations_tut_create_xml.png]]
 
     You'll notice that the top level element is a `CurationsView`. This works with the `CurationsRecyclerView` to automatically provide analytic events. 
 
