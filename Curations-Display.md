@@ -65,6 +65,7 @@ public class MainActivity extends AppCompatActivity implements CurationsFeedCall
     }
 ```
 
+####Further Assistance
 Refer to our [Example Application](./Example-Application) for a step-by-step tutorial on getting and displaying a Curations feed along with using Curations UI Containers for analytic events.
 
 Refer to [Examples](./Examples) for a working app demonstrating getting and displaying a Curations feed along with using Curations UI Containers for analytic events.
