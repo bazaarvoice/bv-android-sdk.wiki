@@ -10,21 +10,27 @@ TODO: finishedproduct.jpg
     ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-
-    ...
-
-    <com.bazaarvoice.bvandroidsdk.CurationsRecyclerView
-        android:id="@+id/curations_demo_list"
+        xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
-        android:layout_height="345dp"
-        android:layout_gravity="center_horizontal|bottom"
-        android:layout_alignParentBottom="true"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentStart="true"
-        android:layout_marginTop="8dp"/>
+        android:layout_height="match_parent"
+        android:paddingBottom="@dimen/activity_vertical_margin"
+        android:paddingLeft="@dimen/activity_horizontal_margin"
+        android:paddingRight="@dimen/activity_horizontal_margin"
+        android:paddingTop="@dimen/activity_vertical_margin"
+        tools:context="com.example.bazaarvoice.curationsexample.MainActivity">
+
+        <com.bazaarvoice.bvandroidsdk.CurationsRecyclerView
+            android:id="@+id/curations_demo_list"
+            android:layout_width="match_parent"
+            android:layout_height="345dp"
+            android:layout_gravity="center_horizontal|bottom"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentStart="true" />
+
+</RelativeLayout>
     ```
-1. In MainActivity let's use the `CurationsRecyclerView` to get the Curations feed. We will create a simple request to get up to 20 `CurationsFeedItem` from all groups that contain photos and create empty success/failure callback methods.
+1. In MainActivity let's set a `LinearLayoutManager` with Horizontal orientation for our `CurationsRecyclerView`. We will then use the `CurationsRecyclerView` to get the Curations feed. We will create a simple request to get up to 20 `CurationsFeedItem` that contain photos from all groups. We will also have our activity implement `CurationsFeedCallback` and stub the success/failure callback methods.
     ```java
 
 public class MainActivity extends AppCompatActivity implements CurationsFeedCallback {
@@ -35,6 +41,7 @@ public class MainActivity extends AppCompatActivity implements CurationsFeedCall
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
         final CurationsRecyclerView recyclerView = (CurationsRecyclerView)          
         findViewById(R.id.curations_custom_list);
 
@@ -66,7 +73,10 @@ public class MainActivity extends AppCompatActivity implements CurationsFeedCall
 ###Creating DemoAdapter and Display Curations Content
 Next we will create the RecyclerView.Adapter and View that will display the Curations content.
 
-1. First, create a new java file and let's name it DemoAdapter. We'll have it extend RecyclerView.Adapter, stub out the required methods, and add a property with setter to hold the List of `CurationFeedItem` and update the UI when set.
+1. First, create a new java file and let's name it DemoAdapter. 
+    
+    TODO: CreateFile.jpg
+    We'll have it extend RecyclerView.Adapter, stub out the required methods, and add a property with setter to hold the List of `CurationFeedItem` and update the UI when set.
     ```java
 package com.example.bazaarvoice.curationsexample;
 
@@ -95,10 +105,14 @@ import android.view.ViewGroup;
        public void setFeedItems(List<CurationsFeedItem> feedItems) {
           this.feedItems = feedItems;
           notifyDataSetChanged();
-      }
+       }
 }
     ```
-1. Next, let's create a new XML layout file called demo_curations_row for the view that will display a single photo from a `CurationsFeedItem`. You'll notice that the top level element is a `CurationsView`. This works with the `CurationsRecyclerView` to automatically provide analytic events. 
+1. Next, let's create a new XML layout file called `demo_curations_row.xml` for the view that will display a single photo from a `CurationsFeedItem`. 
+
+    TODO: CreateXML.jpg    
+
+    You'll notice that the top level element is a `CurationsView`. This works with the `CurationsRecyclerView` to automatically provide analytic events. 
 
     ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -141,17 +155,17 @@ class DemoAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             }
     ```
 
-1. Next, we will use our newly created view in our DemoAdapter to display curations photos. Back in your Demo adapter class lets implement the stubbed methods. We will simply inflate a View using demo_curations_row.xml and return a new DemoViewHolder instantiated using the inflated View
+1. Next, we will use our newly created view in our DemoAdapter to display curations photos. Still in your DemoAdapter class lets implement the stubbed methods. We will simply inflate a View using demo_curations_row.xml and return a new DemoViewHolder instantiated using the inflated View
     ```java
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
 
-        View rawRecRow = LayoutInflater.from(parent.getContext()).inflate(R.layout.demo_curations_row, parent, false);
-        return new DemoViewHolder(rawRecRow);
+        View rawCurationsRow = LayoutInflater.from(parent.getContext()).inflate(R.layout.demo_curations_row, parent, false);
+        return new DemoViewHolder(rawCurationsRow);
     }
     ``` 
 
-1. Let's populate the row with the image from the corresponding CurationFeedItem. We will use Picasso to asynchronously load and cache image from a remote URL. *Don't* forget to set the call CurationsView.setCurationsFeedItem. This is required to capture property analytics
+1. Let's populate the row with the image from the corresponding CurationFeedItem. We will use Picasso to asynchronously load and cache images from a remote URL. **Don't** forget to set the call CurationsView.setCurationsFeedItem. This is required to capture property analytics
 
     ```java
     @Override
@@ -198,7 +212,11 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
 
-        final CurationsRecyclerView recyclerView = (CurationsRecyclerView) findViewById(R.id.curations_demo_list);
+        final CurationsRecyclerView recyclerView = (CurationsRecyclerView) 
+findViewById(R.id.curations_demo_list);
+
+        LinearLayoutManager layoutManager = new LinearLayoutManager(getApplicationContext(), LinearLayoutManager.HORIZONTAL, false);
+        recyclerView.setLayoutManager(layoutManager);
 
         this.curationsDemoAdapter = new DemoAdapter();
         recyclerView.setAdapter(this.curationsDemoAdapter);
