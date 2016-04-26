@@ -1,31 +1,68 @@
 ### Getting Curations Feed
+
+Before you begin make sure you have visited [Curations Home](./Curations) to learn about Curations and for instructions on proper installation and configuration.
+
+>**This page assumes you have a new application with a launch Activity Called MainActivity.**
+
+Let's take a look at MainActivity's XML layout. You'll notice it has a CurationsRecyclerView with id "curations_demo_list". You can learn more about [Curations UI Containers](Curations-UI-Containers) below.
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingBottom="@dimen/activity_vertical_margin"
+    android:paddingLeft="@dimen/activity_horizontal_margin"
+    android:paddingRight="@dimen/activity_horizontal_margin"
+    android:paddingTop="@dimen/activity_vertical_margin"
+    tools:context="com.example.bazaarvoice.curationsexample.MainActivity">
+
+    <com.bazaarvoice.bvandroidsdk.CurationsRecyclerView
+        android:id="@+id/curations_demo_list"
+        android:layout_width="match_parent"
+        android:layout_height="345dp"
+        android:layout_gravity="center_horizontal|bottom"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentStart="true" />
+
+</RelativeLayout>
+```
+
+
 ```java
-  //Create list of desired groups to retrieve feed for.
-  ArrayList<String> groups = new ArrayList<>();
-  groups.add("__all__");
+public class MainActivity extends AppCompatActivity implements CurationsFeedCallback {
 
-  //Builder used to construct CurationsRequest. Builder must be constructed with List of groups
-  CurationsRequest request = new CurationsRequest.Builder(groups)
-           //add other params. visit https://scissors.feedmagnet.com/docs/api/ for full list
-           .limit(20)
-           .withProductData(true)
-           .build();
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        final CurationsRecyclerView recyclerView = (CurationsRecyclerView) findViewById(R.id.curations_demo_list);
+        //Create list of desired groups to retrieve feed for.
+        ArrayList<String> groups = new ArrayList<>();
+        groups.add("__all__");
 
-  //create instance of BVCurations
-  BVCurations curations = new BVCurations();
+        //Builder used to construct CurationsRequest. Builder must be constructed with List of groups
+        CurationsRequest request = new CurationsRequest.Builder(groups)
+            //add other params. visit https://scissors.feedmagnet.com/docs/api/ for full list
+            .limit(20)
+            .withProductData(true)
+            .build();
 
-  //use instance to get Curations Feed
-  curations.getCurationsFeedItems(request, new CurationsCallback() {
-      @Override
-      public void onSuccess(List<CurationsFeedItem> feedItems) {
-          //successfully completed. use feedItems to populate UI
-      }
+       //use CurationsRecyclerView instance to get Curations Feed and a CurationsFeedCallback to get handle successful and unsuccessful attempts to get Curations Feed
+       recyclerView.getCurationsFeedItems(request, "MainGrid", this);
+    }
 
-      @Override
-      public void onFailure(Throwable throwable) {
-          //failed to get feed. descriptive throwable can be used to debug
-      }
-  });
+    @Override
+    public void onSuccess(List<CurationsFeedItem> list) {
+        //successfully completed. use feedItems to populate UI
+    }
+
+    @Override
+    public void onFailure(Throwable throwable) {
+        //failed to get feed. descriptive throwable can be used to debug
+    }
 ```
 
 #### Curations UI Containers
