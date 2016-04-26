@@ -14,7 +14,7 @@ BVCurations curations = new BVCurations();
 List<String> groups = new LinkedList<>();
 groups.add("GROUP_NAME");
 
-//Use the CurationsAuthor.Builder to construct an author with required alias and nickname fields
+//Use the CurationsAuthor.Builder to construct an author with required alias and token fields
 //and optional fields
 CurationsAuthor author = new CurationsAuthor.Builder("ALIAS", "TOKEN").build();
 
