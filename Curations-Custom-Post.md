@@ -16,7 +16,7 @@ groups.add("GROUP_NAME");
 
 //Use the CurationsAuthor.Builder to construct an author with required alias and nickname fields
 //and optional fields
-CurationsAuthor author = new CurationsAuthor.Builder("ALIAS", "NICKNAME").build();
+CurationsAuthor author = new CurationsAuthor.Builder("ALIAS", "TOKEN").build();
 
 //Create a List of tags you'd like to give to your custom post
 List<String> tags = new ArrayList<>();
