@@ -30,7 +30,7 @@ Let's take a look at MainActivity's XML layout. You'll notice it has a Curations
 </RelativeLayout>
 ```
 
-The following code builds a request, sends it, and receives a callback which is either successful and provides a List of `CurationsFeedItem` or is a failure and provides a Throwable with a descriptive message. 
+The following code builds a request, sends it via a [CurationsRecyclerView](#curations-ui-containers), and receives a callback which is either successful and provides a List of `CurationsFeedItem` or is a failure and provides a Throwable with a descriptive message. 
 ```java
 public class MainActivity extends AppCompatActivity implements CurationsFeedCallback {
 
