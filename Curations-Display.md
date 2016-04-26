@@ -30,7 +30,7 @@ Let's take a look at MainActivity's XML layout. You'll notice it has a Curations
 </RelativeLayout>
 ```
 
-
+The following code builds a request, sends it, and receives a callback which is either successful and provides a List of `CurationsFeedItem` or is a failure and provides a Throwable with a descriptive message. 
 ```java
 public class MainActivity extends AppCompatActivity implements CurationsFeedCallback {
 
@@ -47,21 +47,21 @@ public class MainActivity extends AppCompatActivity implements CurationsFeedCall
         CurationsRequest request = new CurationsRequest.Builder(groups)
             //add other params. visit https://scissors.feedmagnet.com/docs/api/ for full list
             .limit(20)
-            .withProductData(true)
+            .hasPhoto(true)
             .build();
 
        //use CurationsRecyclerView instance to get Curations Feed and a CurationsFeedCallback to get handle successful and unsuccessful attempts to get Curations Feed
-       recyclerView.getCurationsFeedItems(request, "MainGrid", this);
+        recyclerView.getCurationsFeedItems(request, "MainGrid", this);
     }
 
     @Override
     public void onSuccess(List<CurationsFeedItem> list) {
-        //successfully completed. use feedItems to populate UI
+        //successfully completed. Use feedItems to populate UI
     }
 
     @Override
     public void onFailure(Throwable throwable) {
-        //failed to get feed. descriptive throwable can be used to debug
+        //failed to get feed. Descriptive throwable can be used to debug
     }
 ```
 
