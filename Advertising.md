@@ -79,28 +79,31 @@ BVSDK.getInstance().setUserAuthString("USER_AUTH_STRING");
 Once `setUserAuthString` has been called, Bazaarvoice's back-end systems will begin matching data to this user's profile. This process is near real-time, but not instant. The SDK will poll to update the user profile and should reflect the user's interests within seconds.
 
 ---
-## Google Mobile Ads
-Google Mobile Ads SDK is included within this sdk. BVAdvertising subclasses Google's various classes to provide correct user personalization, while still leaving all of Google Mobile Ads SDK power in your hands.  
-Full details on implementing Google Mobile Ads for Android can be found [here](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/quick-start).
-### Targeted Ads
-Targeted ads must be setup in Doubleclick For Publishers (DFP). Contact Bazaarvoice about setting up targeted ads in DFP. You will need to obtain an Ad Unit ID to use Ads SDK.
+## Implementation  
+Users of this SDK are asked to implement ads using [DFP's SDK for Android](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/quick-start). Contact Bazaarvoice about serving ads in your app to get everything properly set up in DFP. Once ads are implemented, continue on below:
 
-During implementation,  use your `Ads` instance to obtain instances of `PublisherAdRequest.Builder`, `PublisherAdView`, `PublisherInterstitialAd`, and `AdLoader.Builder` instead of the respective DFP constructors. Use `BVAdListener` and `BVContentAdLoadedListener` instead of using `AdListener` and `ContentAdLoadedListener`.
+Adding targeting data to your advertisements is simple. For every `PublisherAdRequest.Builder` that you use, call the `addCustomTargeting` method as follows:
+```java
+...
+PublisherAdRequest.Builder publisherAdRequest = new PublisherAdRequest.Builder();
+Map<String, String> targetingKeywords = BVAds.getCustomTargeting();
+for (Map.Entry<String, String> entry : targetingKeywords.entrySet()) {
+    publisherAdRequest.addCustomTargeting(entry.getKey(), entry.getValue());
+}
+...
+```  
+This sends along necessary information to DFP to properly target ads for that user.
 
-##### Serving Native Ads with Advertising
-See [DFP's documentation on implementing native ads](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/native) which explains the entire process in detail. It is very important to follow DFP's implementation guide to properly implement native ads.
+#### Upgrading from old versions of BVSDK
+Previously, DFP's SDK was included with the BVSDK, and users were asked to use BVSDK methods, like using `bvAds.getTargetedAdRequest()` instead of `new PublisherAdRequest.Builder()`. However, we've simplified this process greatly.  
+Now, users of Bazaarvoice Advertising are asked to implement DFP ads on their own, following their [excellent documentation](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/quick-start).  
+After ads are implemented and working well, adding in targeting information is a one-line change, described above.  
 
-A working example is provided in the example project in (`NativeAdActivity`)
-
-##### Serving Banner Ads with Advertising
-See [DFP's documentation on implementing Banner Ads](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/banner) which fully explains the process. It is very important to follow DFP's implementation guide to properly implement banner ads.  
-
-A working example is provided in the example project in (`BannerAdActivity`).
-
-##### Serving Interstitial Ads with Advertising
-See [DFP's documentation on Interstitial Ads](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/interstitial) which explains the entire process of creating an interstitial ad. It is very important to follow DFP's implementation guide to properly implement interstitial ads.  
-
-A working example is provided in the example project (`InterstitialAdActivity`).
+Specifically, once you upgrade your BVSDK installation:  
+* Change `getTargetedAdLoader(context, adUnitId)` to `new AdLoader.Builder(context, adUnitId)`  
+* Change `getTargetedAdRequest()` to `new PublisherAdRequest.Builder()`  
+* Change `getTargetedInterstitialAd(context, adUnitId)` to `PublisherInterstitialAd interstitialAd = new PublisherInterstitialAd(context); interstitialAd.setAdUnitId(adUnitId);`
+* Change `getTargetedAdView(context, adUnitId)` to `PublisherAdView bannerAd = new PublisherAdView(context); bannerAd.setAdUnitId(adUnitId);`
 
 ---
 ### Contextual Interests
