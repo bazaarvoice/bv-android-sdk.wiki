@@ -1,5 +1,5 @@
 ##Curations Display Example Usage
->**NOTE:** This tutorial assumes you have created a new project with a single empty Activity MainActivity.java and have successfully [installed and configured](../Curations) the BVSDK Curations Module.
+>**NOTE:** This tutorial assumes you have created a new project with a single empty Activity MainActivity.java and have successfully [installed and configured](../Curations) the BVSDK Curations Module. It also has a dependency on [Picasso](http://square.github.io/picasso/) for asynchronous image loading and caching. 
 
 This tutorial will take a step-by-step approach to leverage the Curations Module to create a horizontal scrolling RecyclerView that displays Curations content. We will also using the Curations module to easily capture user interactions and other analytic events from the RecyclerView. 
 
