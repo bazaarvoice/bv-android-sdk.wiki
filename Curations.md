@@ -16,7 +16,7 @@ Include Maven Central repository and add Common and Advertising modules to depen
 ```gradle
 
 dependencies {
-    compile 'com.bazaarvoice.bvandroidsdk:curations:3.3.0'
+    compile 'com.bazaarvoice.bvandroidsdk:curations:4.0.0'
 }
 repositories {
     mavenCentral()
