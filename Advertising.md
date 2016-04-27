@@ -45,24 +45,6 @@ public class BVApplication extends Application {
     </application>
 ```
 
-### Instantiating the Ads SDK
-
-The Ads SDK must be instantiated with your valid Bazaarvoice Shopper Advertising API key which you provided when BVSDK was built. Below is an example of how to instantiate the Ads component:
-
-```java
-import com.bazaarvoice.bvandroidsdk.Ads;
-
-public class MainActivity extends Activity {
-    Ads ads;
-
-@Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-        ads = new BVAds();
-    }
-}
-```
 ### Set User Information
 
 Once a user is authenticated inside your user login workflow, set user information on your `Ads` instance. 
