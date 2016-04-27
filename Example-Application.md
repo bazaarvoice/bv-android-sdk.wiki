@@ -134,7 +134,7 @@ import android.view.ViewGroup;
 
     [[/imgs/curations_tut_create_xml.png]]
 
-    You'll notice that the top level element is a `CurationsView`. This works with the `CurationsRecyclerView` to automatically provide analytic events. 
+    Go ahead and use the following XML. You'll notice that the top level element is a `CurationsView`. This works with the `CurationsRecyclerView` to automatically provide analytic events. 
 
     ```xml
 <?xml version="1.0" encoding="utf-8"?>
