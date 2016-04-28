@@ -77,7 +77,7 @@ TransactionItem secondItem = new TransactionItem.Builder("321")
         .build();
  
 List<TransactionItem> items = new ArrayList<>();
-items.add(firstItem)
+items.add(firstItem);
 items.add(secondItem);
 
 /*
