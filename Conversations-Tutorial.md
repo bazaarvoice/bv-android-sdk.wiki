@@ -37,7 +37,7 @@ For this tutorial, we'll create a simple application using Android Studio 1.5.1
     ```gradle
 
     dependencies {
-        compile 'com.bazaarvoice.bvandroidsdk:conversations:3.2.0'
+        compile 'com.bazaarvoice.bvandroidsdk:conversations:4.0.0'
     } 
     repositories {
         mavenCentral()
