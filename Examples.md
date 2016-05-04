@@ -14,11 +14,11 @@ Once you have cloned this respository, you can configure and run the example app
 
 1. Add your your API key and client ID.
 
-   Open up `UserConfigurationImpl.java` and add your SDK configuration values in the `REPLACE_ME` text. 
+   Open up `DemoUserConfigurationImpl.java` and add your SDK configuration values in the `REPLACE_ME` text. 
 
 1. Set the envrionment.
 
-   See the value for `BV_ENVIRONMENT` in `UserConfigurationImpl.java` and set the evironment for staging or production.
+   See the value for `BV_ENVIRONMENT` in `DemoUserConfigurationImpl.java` and set the evironment for staging or production.
 
 1. You should now be ready to run!
 
