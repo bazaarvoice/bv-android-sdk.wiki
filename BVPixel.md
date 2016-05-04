@@ -19,7 +19,7 @@ Include Maven Central repository and add Common to dependencies
 ```gradle
 
 dependencies {
-    compile 'com.bazaarvoice.bvandroidsdk:common:3.0.1'
+    compile 'com.bazaarvoice.bvandroidsdk:common:4.0.0'
 }
 repositories {
     mavenCentral()
