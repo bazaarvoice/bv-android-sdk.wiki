@@ -8,7 +8,7 @@ Include Maven Central repository and add Common and Advertising modules to depen
 ```gradle
 
 dependencies {
-    compile 'com.bazaarvoice.bvandroidsdk:advertising:3.2.0'
+    compile 'com.bazaarvoice.bvandroidsdk:advertising:4.0.0'
     compile 'com.google.android.gms:play-services-ads:8.4.0'
 }
 repositories {
