@@ -1,20 +1,3 @@
-Welcome to the Bazaarvoice SDK (BVSDK)! The BVSDK provides a modular SDK architecture so you can easily and quickly integrate Bazaarvoice products into your native Android application!
+## This page has moved!!!
 
-## Getting Started
-
->**TL;DR;** If you are new to the BVSDK and just want to jump into the code, checkout an overview of the [example projects](./Examples) and how to run them.
-
-1. Procure your API Key and Client Id
-   * If using the Conversations module and don't have a `conversationsPassKey` already, visit [Bazaarvoice Developer Portal](http://developer.bazaarvoice.com) to obtain a key.
-   * If using the Recommendations and/or Advertising module and don't have a `shopperAdvertisingPassKey` already, please contact [Mobile Development at Bazaarvoice](mailto:mobilecoreteam@bazaarvoice.com). 
-2. [Configure the module(s)](Module-Configuration) in your Android Studio project.
-3. Create wonderful apps!
-
-## Requirements
-
-* Bazaarvoice Platform API version 5.4 or older (for Conversations) 
-* Signed Data Usage Amendment, if not already in place  
-* API configured and enabled by Bazaarvoice  
-* API keys to access staging and production data  
-* Android Studio   
-* Minimum Android API Version 15
+Please note the new documentation is located [here](https://bazaarvoice.github.io/bv-android-sdk/)!
